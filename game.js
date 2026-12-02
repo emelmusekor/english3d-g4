@@ -3229,7 +3229,7 @@ function miniDraw() {
 }
 // 시작 화면: 시작하기 → 레슨 고르기(언제나 먼저) → 그 레슨의 현재 진도부터. '처음부터'는 카드 아래 작은 단추를 두 번 눌러요
 const PICK_LESSONS = ["How Are You?", "This Is Kaya", "Are You Okay?", "Is This Your Bag?", "Where Is My Watch?", "Let's Play Soccer", "It's Friday", "What Time Is It?", "What Are You Doing?", "Do You Want Some Pizza?", "How Much Is It?", "I'm a Pilot"];
-const PICK_READY = [1];
+const PICK_READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const PICK = { el: null, t: 0, going: false };
 const pickNo = parseInt(String(L.id || 'L1').replace(/\D/g, ''), 10) || 1;
 const pickUrl = (n, re) => (pickNo === 1 ? '' : '../') + (n === 1 ? '' : n === 13 ? 'lotteworld/' : 'l' + n + '/') + 'index.html?go=1' + (re ? '&restart=1' : '');

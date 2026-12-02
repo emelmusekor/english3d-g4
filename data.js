@@ -3,7 +3,6 @@
 window.LESSON = {
   id: 'L1',
   title: 'Lesson 1 · How Are You?',
-  noPortal: true, // 다음 단원(Lesson 2)이 생기면 이 줄을 지워요 (교문에 다음 단원 포탈이 열려요)
   // 기분 말하기 (교과서 10·14·16쪽)
   feelings: [
     { id: 'great',    say: "I'm great.", ko: '아주 좋아요',   emoji: '😄' },

@@ -2422,6 +2422,7 @@ function stage1() {
     await say('Ti', 'Yes, please.', '응, 줘.');
     await ask('', 'Bruno의 직업은 무엇인가요?', '잘 듣고 골라요.', others(imA('cook'), JQ), { sayIt: true, hint: 'cook = 요리사' });
     await say('Ti', 'Very good. Thank you!', '아주 훌륭해. 고마워!');
+    await ask('', 'cook은 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['요리사', '가수', '농부', '의사'], { sayIt: true });
     await say('', '', '친구들에게 직업 도구를 가져다 주세요! 🍳 프라이팬, 🎤 마이크, 👒 밀짚모자를 모아요.', { btn: '모을게요!' });
     closeDlg(); s1props();
   };
@@ -2442,6 +2443,7 @@ function s1props() {
         await say('Ti', 'Hi, Kaya! What do you do?', '안녕, 카야! 너는 무슨 일을 하니?');
         await say('Kaya', "I'm a singer.", '나는 가수야.', { listen: true });
         await ask('', 'Kaya의 직업은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(imA('singer'), JQ), { sayIt: false, hint: '🔊 다시 듣기' });
+        await ask('', 'singer는 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['가수', '요리사', '농부', '조종사'], { sayIt: true });
         await say('Ti', "Okay. Let's sing together!", '좋아. 함께 노래하자.');
         closeDlg(); s1suho();
       };
@@ -2455,6 +2457,7 @@ function s1suho() {
     await say('Ti', 'What do you do?', '너는 무슨 일을 하니?');
     await say('Suho', "I'm a farmer.", '나는 농부야.', { listen: true });
     await ask('', 'Suho의 직업은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(imA('farmer'), JQ), { sayIt: false, hint: 'farmer = 농부' });
+    await ask('', 'What do you do? 는 무슨 뜻일까요?', '질문의 뜻을 골라요.', ['너는 무슨 일을 하니?', '그녀는 누구니?', '괜찮니?', '이름이 뭐니?'], { sayIt: true });
     await say('Ti', "Oh, it's fun!", '아, 재미있어!');
     await say('Ti', 'Oops... Sorry.', '이런... 미안해.');
     await say('', '', '👩‍🍳 Look and Think 완료! 직업을 물을 때는 "What do you do?" 하고 물어요.', { btn: '다음 미션 ▶' });
@@ -2471,6 +2474,7 @@ function stage2() {
     await say('Boy', "No, I'm not. Thank you. What do you do?", '아니요, 괜찮지 않아요. 고맙습니다. 무슨 일을 하세요?', { listen: true });
     await say('Doctor', "I'm a doctor.", '나는 의사예요.', { listen: true });
     await ask('', '이 사람의 직업은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(imA('doctor'), JQ), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'doctor는 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['의사', '과학자', '조종사', '농부'], { sayIt: true });
     closeDlg(); toast('➕ 병원이 조용해요', 1800);
     s2farm();
   };
@@ -2484,6 +2488,7 @@ function s2farm() {
     await say('Girl', 'Wow! Great!', '와! 멋져요!');
     await ask('', 'Girl이 한 질문은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(WDY, [WDY, 'Are you okay?', 'Who is she?', 'What does he do?']), { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('', 'Farmer는 어떻게 대답했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(imA('farmer'), JQ), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Wow! Great! 는 무슨 뜻일까요?', '말의 뜻을 골라요.', ['와! 멋져요!', '와! 늦었어요!', '와! 배고파요!', '와! 졸려요!'], { sayIt: true });
     await say('', '', '🚜 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2500,6 +2505,7 @@ function stage3() {
     await say('Kaya', 'What does she do?', '그녀는 무슨 일을 하니?');
     await say('Suho', "She's a pilot.", '그녀는 조종사야.', { listen: true });
     await ask('', 'Suho의 엄마의 직업은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("She's a pilot.", HE), { sayIt: false, hint: 'she = 그녀' });
+    await ask('', 'Who is she? 는 무슨 뜻일까요?', '질문의 뜻을 골라요.', ['그녀는 누구니?', '그는 누구니?', '너는 누구니?', '그녀는 어디 있니?'], { sayIt: true });
     closeDlg(); s3mom();
   };
 }
@@ -2509,6 +2515,7 @@ function s3mom() {
     mark('smom', false); NPC.smom.talk = null;
     await say('Mom', "Nice to meet you. I'm a pilot.", '만나서 반가워요. 저는 조종사예요.', { listen: true });
     await say('Hana', 'Hi. This is my dad.', '안녕. 이분은 우리 아빠야.');
+    await ask('', "Nice to meet you. 는 무슨 뜻일까요?", '인사의 뜻을 골라요.', ['만나서 반가워요.', '안녕히 가세요.', '고맙습니다.', '미안해요.'], { sayIt: true });
     closeDlg(); s3dad();
   };
 }
@@ -2522,6 +2529,7 @@ function s3dad() {
     await say('Suho', 'What does he do?', '그는 무슨 일을 하니?');
     await say('Hana', "He's a scientist.", '그는 과학자야.', { listen: true });
     await ask('', 'Hana의 아빠의 직업은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("He's a scientist.", HE.concat(["He's a doctor."])), { sayIt: false, hint: 'scientist = 과학자' });
+    await ask('', 'scientist는 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['과학자', '의사', '요리사', '조종사'], { sayIt: true });
     await say('', '', '🎵 이제 언덕의 세 자리를 돌며 What Does He Do? 노래를 불러요!', { btn: '좋아요!' });
     closeDlg(); s3song(0);
   };
@@ -2533,12 +2541,14 @@ function s3song(k) {
     mark(s.id, false); NPC[s.id].talk = null;
     await say(nm, s.Q, s.who === 'he' ? '그는 무슨 일을 하니?' : '그녀는 무슨 일을 하니?', { listen: true });
     await ask('나', `🎵 노래 ${k + 1} · ${s.label}`, '알맞은 대답을 골라요.', others(s.A, HE), { me: true, hint: s.who === 'he' ? 'he = 그' : 'she = 그녀' });
+    await ask('', `🎵 노래 ${k + 1} · ${s.A} 는 무슨 뜻일까요?`, '문장의 뜻을 골라요.', others(s.ko, ['농부', '요리사', '조종사', '과학자', '의사']), { sayIt: true });
     if (k < 2) { closeDlg(); s3song(k + 1); }
     else { await say('Pete', 'Oh, great! What do you do?', '와, 멋져요! 너는 무슨 일을 하니?'); nextStage(); }
   };
 }
 
 // ---- 4. 문장 블록 ----
+if (!L.sentences.some(x => x.en === "I'm a farmer.")) L.sentences.push({ en: "I'm a farmer.", ko: '나는 농부예요.' }, { en: "She's a pilot.", ko: '그녀는 조종사예요.' });
 const BLK = { x: 0, z: 2 };
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
@@ -2596,7 +2606,7 @@ function stage5() {
   NPC.hhana.talk = async () => {
     mark('hhana', false); NPC.hhana.talk = null;
     await say('Hana', 'Look at the board! What do you do?', '게시판을 봐요! 너는 무슨 일을 하니?');
-    for (const [e, w] of [JOBS[3], JOBS[4], JOBS[5]]) await ask('', `${e} 게시판에서 이 직업의 이름은?`, 'Read and Write A · 직업 게시판', others(w, JOBS.map(f => f[1])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
+    for (const [e, w] of JOBS) await ask('', `${e} 게시판에서 이 직업의 이름은?`, 'Read and Write A · 직업 게시판', others(w, JOBS.map(f => f[1])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
     await say('Hana', "Now, let's make words with the pieces!", '이제 낱말 조각으로 직업 낱말을 만들어 봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hhana', PIECE.x - 3.4, PIECE.z + 0.6, -Math.PI / 2); s5piece();
   };
@@ -2621,6 +2631,8 @@ function stage6() {
     await say('Mina', "It's Show and Tell! Tell us your dream job.", '발표 시간이에요! 나의 꿈 직업을 말해 봐요.');
     await say('Mina', 'What do you do?', '너는 무슨 일을 하니?');
     await ask('나', '꿈이 의사예요. 🩺 알맞은 대답을 고르세요.', '내가 되고 싶은 직업을 말해요.', others(imA('doctor'), JQ), { me: true });
+    await ask('', "I'm a pilot. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['나는 조종사예요.', '나는 의사예요.', '나는 농부예요.', '나는 가수예요.'], { sayIt: true });
+    await ask('', 'Mina가 "What does she do?" 라고 물어요. 그녀는 요리사예요.', '알맞은 대답을 고르세요.', others("She's a cook.", HE), { sayIt: true });
     await say('Mina', "Let's play Fun Time! Find a friend with the same job!", '재미있는 시간! 같은 직업을 가진 친구를 찾아요.');
     await ask('나', '친구에게 물어요. 🛩️ 같은 직업인지 물어볼까요?', '알맞은 질문을 고르세요.', others(WDY, [WDY, 'Who is she?', 'Are you okay?', 'What does he do?']), { me: true });
     await ask('나', '친구가 "I\'m a pilot." 이라고 해요. 다른 친구에게 소개해요. 🛩️', '알맞은 문장을 고르세요.', others("He's a pilot.", HE), { me: true });

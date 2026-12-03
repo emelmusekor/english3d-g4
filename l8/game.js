@@ -2467,9 +2467,11 @@ function stage1() {
     await say('Dad', "It's seven o'clock. Come here!", '7시야. 이리로 와!', { listen: true });
     await ask('', 'Dad는 몇 시라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(itsT("seven o'clock"), ["seven o'clock", "eight o'clock", "nine o'clock", "ten o'clock"].map(itsT)), { sayIt: false, hint: '🔊 다시 듣기' });
     await say('Kaya', 'Yum~ I\'m sleepy.', '냠냠~ 저는 졸려요.');
+    await ask('', "I'm hungry. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['저는 배고파요.', '저는 졸려요.', '저는 기뻐요.', '저는 늦었어요.'], { sayIt: true });
     await say('Dad', "It's nine thirty.", '9시 30분이야.', { listen: true });
     await say('Kaya', 'Good night.', '안녕히 주무세요.');
     await ask('', '이번에 Dad는 몇 시라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(itsT('nine thirty'), ['nine thirty', 'nine o\'clock', 'three nine', 'ten thirty'].map(itsT)), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "I'm sleepy. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['저는 졸려요.', '저는 배고파요.', '저는 기뻐요.', '저는 늦었어요.'], { sayIt: true });
     await say('', '', '앗! 시계탑의 시곗바늘이 빠져 버렸어요. 광장에서 <b>시침</b>과 <b>분침</b>을 찾아 주세요.', { btn: '찾아올게요!' });
     closeDlg(); s1pick();
   };
@@ -2493,6 +2495,7 @@ function s1pick() {
         await say('Ti', "It's twelve o'clock. Hurry up!", '12시야. 서둘러!', { listen: true });
         await say('Kaya', "Oh, no! I'm late.", '아, 안 돼! 늦었어.');
         await ask('', '시계탑이 가리키는 시각은 몇 시인가요?', '시곗바늘이 모두 12를 가리켜요.', others(itsT("twelve o'clock"), ["twelve o'clock", "six o'clock", "three o'clock", "nine o'clock"].map(itsT)), { sayIt: true, hint: '짧은 바늘도 긴 바늘도 위(12)를 봐요' });
+        await ask('', "Hurry up! 은 무슨 뜻일까요?", '말의 뜻을 골라요.', ['서둘러!', '천천히!', '일어나!', '앉아!'], { sayIt: true });
         await say('', '', '🕒 Look and Think 완료! 시각은 "What time is it?"로 물어요.', { btn: '다음 미션 ▶' });
         nextStage();
       };
@@ -2509,6 +2512,7 @@ function stage2() {
     await say('Girl', "It's twelve thirty.", '12시 30분이야.', { listen: true });
     await ask('', 'Boy는 무엇을 물었나요?', '잘 듣고 골라요. (🔊 다시 듣기)', TQ, { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('', 'Girl은 몇 시라고 했나요?', '잘 듣고 골라요. (극장 앞 전광판도 봐요)', others(itsT('twelve thirty'), ['twelve thirty', 'twelve o\'clock', 'one thirty', 'ten thirty'].map(itsT)), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "It's twelve thirty. 는 몇 시일까요?", '시각을 골라요.', ['12시 30분', '12시', '1시 30분', '10시 30분'], { sayIt: true });
     closeDlg(); toast('🍿 영화 시작이에요!', 1800);
     s2school();
   };
@@ -2522,6 +2526,7 @@ function s2school() {
     await ask('', 'Teacher는 몇 시라고 했나요?', '잘 듣고 골라요. (학교 시계도 봐요)', others(itsT("eight o'clock"), ["eight o'clock", "seven o'clock", "nine o'clock", "ten o'clock"].map(itsT)), { sayIt: false, hint: '🔊 다시 듣기' });
     await say('Jiwoo', "Oh, I'm late!", '아, 저 지각이에요!');
     await ask('나', 'Jiwoo가 되어 말해요. 학교 갈 시간이 지났어요.', '알맞은 말을 고르세요.', ["Oh, I'm late!", "Oh, I'm great!", 'Oh, good night!', 'Oh, thank you!'], { me: true });
+    await ask('', "It's eight o'clock. 는 몇 시일까요?", '시각을 골라요.', ['8시', '7시', '9시', '10시'], { sayIt: true });
     await say('', '', '🏫 Listen and Say 완료! 시각을 알면 약속에 늦지 않아요.', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2537,6 +2542,7 @@ function stage3() {
     await say('Mom', "It's nine twenty.", '9시 20분이야.', { listen: true });
     await say('Bruno', "Oh! I'm late!", '아! 저 지각이에요!');
     await ask('', 'Mom은 몇 시라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(itsT('nine twenty'), ['nine twenty', 'nine thirty', 'nine fifty', 'ten twenty'].map(itsT)), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "It's time for breakfast. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['아침 먹을 시간이야.', '점심 먹을 시간이야.', '저녁 먹을 시간이야.', '학교 갈 시간이야.'], { sayIt: true });
     await say('Bruno', 'Hi!', '안녕!');
     await say('Hana', 'Hello, Bruno!', '안녕, 브루노!');
     closeDlg(); s3hana();
@@ -2554,6 +2560,7 @@ function s3hana() {
     await say('Hana', "It's twelve forty.", '12시 40분이야.', { listen: true });
     await say('Bruno', "Yeah! It's time for lunch!", '예! 점심 먹을 시간이야!');
     await ask('', "It's twelve forty. It's time for ______.", '이야기를 떠올려 골라요.', others('lunch', ['lunch', 'school', 'bed', 'dinner']), { sayIt: true });
+    await ask('', "It's time for lunch. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['점심 먹을 시간이야.', '아침 먹을 시간이야.', '저녁 먹을 시간이야.', '잘 시간이야.'], { sayIt: true });
     await say('', '', '🎵 이제 언덕의 세 자리를 돌며 시각 노래를 불러요!', { btn: '좋아요!' });
     closeDlg(); s3song(0);
   };
@@ -2571,6 +2578,7 @@ function s3song(k) {
     await say(nm, 'What time, what time, what time is it?', '몇 시지? 몇 시지? 몇 시지?', { listen: true });
     await say(nm, `It's ${s.t}. It's time for ${s.w}. Let's go!`, `${s.ko}이야. ${s.kw} 시간이야. 가자!`, { listen: true });
     await ask('', `🎵 노래 ${k + 1} · It's ${s.t}. It's time for ______.`, '노랫말에 알맞은 낱말을 골라요. (🔊 다시 듣기)', s.pool, { sayIt: true, hint: `${s.mark} 이 자리의 그림을 봐요` });
+    await ask('', `🎵 노래 ${k + 1} · It's ______. It's time for ${s.w}.`, '시각을 골라요. (🔊 다시 듣기)', others(s.ko, ['8시 20분', '12시 40분', '9시 50분', '7시 10분']), { sayIt: false, hint: `${s.mark} 이 자리의 시계를 봐요` });
     if (k < 2) { closeDlg(); s3song(k + 1); }
     else {
       await say('Nora', 'Good night! Great singing!', '잘 자! 노래 잘했어!');
@@ -2580,6 +2588,7 @@ function s3song(k) {
 }
 
 // ---- 4. 문장 블록 ----
+if (!L.sentences.some(x => x.en === "It's nine thirty.")) L.sentences.push({ en: "It's nine thirty.", ko: '9시 30분이야.' }, { en: "It's time for lunch.", ko: '점심 먹을 시간이야.' });
 const BLK = { x: 0, z: 2 };
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
@@ -2637,7 +2646,7 @@ function stage5() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', "Look at the Time Song! What time is it for each picture?", '시각 악보를 봐요! 그림마다 시각이 달라요.');
-    for (const [tm, e, w] of [ROUTINE[0], ROUTINE[2], ROUTINE[3]]) await ask('', `⏰ ${tm} · It's time for ______.`, 'Read and Write A · 악보 읽기', others(w, ROUTINE.map(r => r[2])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
+    for (const [tm, e, w] of ROUTINE) await ask('', `⏰ ${tm} · It's time for ______.`, 'Read and Write A · 악보 읽기', others(w, ROUTINE.map(r => r[2])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
     await say('Hana', "Now, let's find the missing letters!", '이제 빠진 글자를 찾아봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hana', WORDB.x - 3.4, WORDB.z + 0.6, -Math.PI / 2); s5words();
   };
@@ -2647,7 +2656,7 @@ function s5words() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', 'Read and Write B. Find the missing letter!', '빠진 알파벳을 찾아 낱말을 완성해요.');
-    for (const [w, e, l] of MISS.slice(0, 3)) await ask('', `${e} ${w}`, '빠진 글자를 골라요.', others(l, ['r', 'u', 'i', 'o', 'a', 'e'].filter(x => x !== l), 3), { sayIt: false, hint: e + ' ' + w.replace('_', '?') });
+    for (const [w, e, l] of MISS) await ask('', `${e} ${w}`, '빠진 글자를 골라요.', others(l, ['r', 'u', 'i', 'o', 'a', 'e'].filter(x => x !== l), 3), { sayIt: false, hint: e + ' ' + w.replace('_', '?') });
     await say('Hana', 'Breakfast, lunch, dinner, school!', '이제 낱말을 모두 완성했어요! ⭐');
     nextStage();
   };
@@ -2661,6 +2670,8 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Make your Wonderland day.", '발표 시간이에요! 이상한 나라의 일과표를 만들어 봐요.');
     await say('Ruby', "It's eleven o'clock. It's time for breakfast.", '11시야. 아침 먹을 시간이야. (이상한 나라라서 늦게 일어나요!)');
     await ask('', '일과표의 틀린 철자를 고쳐 써요: breakpast', '올바른 낱말을 골라요.', ['breakfast', 'breakpast', 'brekfast', 'breakfest'], { sayIt: true });
+    await ask('', 'Ruby가 말한 시각은 몇 시인가요?', 'Ruby의 말을 떠올려 골라요.', others(itsT("eleven o'clock"), ["eleven o'clock", "seven o'clock", "nine o'clock", "ten o'clock"].map(itsT)), { sayIt: true });
+    await ask('', 'breakfast는 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['아침 식사', '점심 식사', '저녁 식사', '잠자리'], { sayIt: true });
     await say('Ruby', "Let's play Fun Time! Put the day in order.", '말판 놀이를 해요! 하루 일과를 순서대로 놓아요.');
     await orderTask('Ruby', '아침부터 밤까지 차례대로 눌러요. (🔊 소리가 나요)', '하루 일과를 순서대로 눌러요', ['breakfast', 'school', 'lunch', 'dinner', 'bed'], (w) => 'time for ' + w);
     await say('Ruby', 'Now, make your own day!', '이제 나만의 하루 일과표를 만들어요!', { btn: '일과표 만들기 ⏰' });

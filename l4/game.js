@@ -2418,6 +2418,7 @@ function stage1() {
     await say('Kaya', "No, it isn't.", '아니, 내 가방이 아니야.', { listen: true });
     await say('Ti', 'Is this your bag?', '이것이 네 가방이니?', { listen: true });
     await say('Kaya', 'Yes, it is. Thank you.', '응, 내 가방이야. 고마워.', { listen: true });
+    await ask('', 'Kaya는 몇 시라고 말했나요?', '잘 듣고 골라요.', ["It's 4 o'clock.", "It's 2 o'clock.", "It's 7 o'clock.", "It's 9 o'clock."], { sayIt: true, hint: "o'clock = ~시" });
     await ask('', '물건의 주인이 맞는지 묻기 위해 어떤 질문을 했나요?', '잘 듣고 골라요.', ['Is this your bag?', 'Where is your bag?', 'What color is it?', 'Are you okay?'], { sayIt: true, hint: 'Is this your ___? = 이것이 네 ___ 이니?' });
     await ask('나', '내 물건이 맞을 때는 어떻게 대답할까요?', '알맞은 대답을 고르세요.', ['Yes, it is.', "No, it isn't.", 'Good night.', "I'm okay."], { me: true });
     await ask('나', '내 물건이 아닐 때는 어떻게 대답할까요?', '알맞은 대답을 고르세요.', ["No, it isn't.", 'Yes, it is.', 'Nice to meet you.', 'See you.'], { me: true });
@@ -2434,11 +2435,13 @@ function s1jacket() {
     NPC.bruno.talk = async () => {
       mark('bruno', false); NPC.bruno.talk = null;
       await say('Bruno', "Oh! It's windy.", '아! 바람이 많이 불어.');
+      await ask('', '날씨는 어떤가요?', '들은 말을 떠올려 골라요.', ["It's windy.", "It's sunny.", "It's rainy.", "It's snowy."], { sayIt: true, hint: 'windy = 바람 부는' });
       await say('Hana', 'Are you okay?', '너 괜찮니?');
       await say('Bruno', "No, I'm not.", '아니, 괜찮지 않아.', { listen: true });
       await ask('나', 'Hana가 되어 재킷을 보여 주며 물어봐요.', '알맞은 질문을 고르세요.', ['Is this your jacket?', 'Is this your bag?', 'Is this your shoe?', 'Is this your cap?'], { me: true, hint: 'jacket = 재킷' });
       held = null; refreshHUD(); good();
       await say('Bruno', 'Yes, it is. Thank you.', '응, 내 재킷이야. 고마워.', { listen: true });
+      await ask('', 'Bruno는 재킷을 받고 무엇이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Yes, it is. Thank you.', "No, it isn't.", 'Good night.', 'See you.'], { sayIt: false, hint: '🔊 다시 듣기' });
       flash(); beep('star'); toast('🎉 브루노가 재킷을 입었어요!', 2200);
       await say('', '', '🕓 Look and Think 완료! 주인을 찾을 때는 Is this your ...? 하고 물어요.', { btn: '다음 미션 ▶' });
       nextStage();
@@ -2455,6 +2458,9 @@ function stage2() {
     await say('Tom', 'Yes, it is. Thank you.', '네, 제 신발이에요. 감사해요.', { listen: true });
     await ask('', 'Mrs. Lee는 무엇의 주인을 물었나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Is this your shoe?', 'Is this your bag?', 'Is this your cap?', 'Is this your jacket?'], { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('나', 'Tom이 되어 대답해요. 신발은 내 것이 맞아요.', '알맞은 대답을 고르세요.', ['Yes, it is. Thank you.', "No, it isn't.", 'Good night.', 'Nice to meet you.'], { me: true });
+    await say('Mrs. Lee', 'Is this your cap?', '이것이 네 모자니?', { listen: true });
+    await say('Tom', "No, it isn't. My cap is orange.", '아니요, 제 모자가 아니에요. 제 모자는 주황색이에요.', { listen: true });
+    await ask('', 'Tom의 모자는 무슨 색인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['orange', 'blue', 'purple', 'green'], { sayIt: true, hint: '🔊 다시 듣기' });
     closeDlg(); toast('👟 신발 주인을 찾았어요!', 1800);
     s2pitch();
   };
@@ -2469,6 +2475,10 @@ function s2pitch() {
     await say('Min', "No, it isn't.", '아니, 내 모자가 아니야.', { listen: true });
     await ask('', 'Min의 모자가 맞나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["No, it isn't.", 'Yes, it is.', "I'm okay.", 'Thank you.'], { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('나', 'Sora가 되어 다른 모자를 보여 주며 물어봐요.', '알맞은 질문을 고르세요.', ['Is this your cap?', 'Is this your bag?', 'Is this your shoe?', 'Are you okay?'], { me: true });
+    await say('Sora', 'Is this your jacket?', '이것이 네 재킷이니?', { listen: true });
+    await say('Min', "No, it isn't. My jacket is purple.", '아니, 내 재킷이 아니야. 내 재킷은 보라색이야.', { listen: true });
+    await ask('', 'Min의 재킷은 무슨 색인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['purple', 'orange', 'yellow', 'blue'], { sayIt: true, hint: '🔊 다시 듣기' });
+    await ask('나', 'Min이 되어 대답해요. 이 재킷은 내 것이 아니에요.', '알맞은 대답을 고르세요.', ["No, it isn't.", 'Yes, it is.', 'Good night.', 'Nice to meet you.'], { me: true });
     await say('', '', '⚽ Listen and Say 완료! 물건에는 이름을 써 두면 잃어버리지 않아요.', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2484,6 +2494,7 @@ function stage3() {
     await say('Ms. Park', 'Is this your jacket?', '이것이 네 재킷이니?');
     await say('Ruby', "No, it isn't. My jacket is blue.", '아니요, 제 재킷이 아니에요. 제 재킷은 파란색이에요.', { listen: true });
     await ask('', 'Ruby의 재킷은 무슨 색인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['blue', 'yellow', 'red', 'green'], { sayIt: true, hint: '🔊 다시 듣기' });
+    await ask('', '"Oh, my jacket!"에서 Ruby가 찾는 물건은 무엇인가요?', '뜻을 떠올려 골라요.', ['재킷', '가방', '모자', '신발'], { sayIt: false, hint: 'jacket' });
     await say('', '', '의상 걸상 위의 재킷 중에서 Ruby의 재킷을 찾아 주세요. 틀리면 다시 고를 수 있어요.', { btn: '찾아볼게요!' });
     closeDlg(); s3jacket();
   };
@@ -2508,6 +2519,7 @@ function s3jacket() {
       mark('ruby', false); NPC.ruby.talk = null; held = null; refreshHUD(); good();
       await say('Ms. Park', 'Is this your jacket?', '이것이 네 재킷이니?');
       await say('Ruby', 'Yes, it is. Thank you.', '네, 제 재킷이에요. 고맙습니다.', { listen: true });
+      await ask('', 'Ms. Park는 Ruby에게 무엇을 물었나요?', '들은 말을 떠올려 골라요.', ['Is this your jacket?', 'Is this your shoe?', 'Is this your bag?', 'Are you okay?'], { sayIt: true });
       await say('Ms. Park', "Okay. Let's go!", '좋아. 가자!');
       closeDlg(); s3navi();
     };
@@ -2533,6 +2545,7 @@ function s3shoe() {
       await say('Navi', 'Is this your shoe?', '이것이 네 신발이니?');
       await say('Suho', 'Yes, it is. Thank you.', '응, 내 신발이야. 고마워.', { listen: true });
       await say('Dan', "Oh! Yes, it's my shoe. Thank you.", '아! 응, 내 신발이야. 고마워.', { listen: true });
+        await ask('', 'Dan도 신발을 보고 무엇이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["Yes, it's my shoe.", "No, it isn't.", 'Good night.', 'See you.'], { sayIt: false, hint: '🔊 다시 듣기' });
       await say('Everyone', 'Great!', '굉장해!');
       closeDlg(); s3song();
     };
@@ -2561,7 +2574,7 @@ function stage5() {
     await say('Mr. Choi', 'Is this your bag?', '이것이 네 가방이니? (말풍선)');
     await say('Sue', 'Yes, it is. Thank you.', '네, 제 가방이에요. 감사해요. (말풍선)');
     await ask('', 'Sue는 어떻게 대답했나요?', 'Read and Write A · 말풍선 읽기', ['Yes, it is. Thank you.', "No, it isn't.", 'Good night.', "I'm okay."], { sayIt: true });
-    for (const [e, w] of shuffle([['👜', 'bag'], ['🧥', 'jacket'], ['🧢', 'cap'], ['👟', 'shoe']]).slice(0, 3)) await ask('', `${e} 이 물건의 이름표는?`, '보관함 이름표를 떠올려 골라요.', others(w, OBJ), { sayIt: true, hint: e });
+    for (const [e, w] of shuffle([['👜', 'bag'], ['🧥', 'jacket'], ['🧢', 'cap'], ['👟', 'shoe']]).slice(0, 4)) await ask('', `${e} 이 물건의 이름표는?`, '보관함 이름표를 떠올려 골라요.', others(w, OBJ), { sayIt: true, hint: e });
     await say('Mr. Choi', "Now, let's find the letters!", '이제 알파벳 보관함에서 글자를 찾아봐요!', { btn: '가 볼게요!' });
     closeDlg(); s5alpha();
   };
@@ -2573,6 +2586,8 @@ function s5alpha() {
     await say('Sue', 'Read and Write B. Letters: t p b l o v e a r', '글자 상자에서 알맞은 글자를 골라 낱말을 완성해요.');
     await ask('', '👟 sh_e 에 알맞은 글자는?', 'Read and Write B · 낱말 완성', others('o', ['o', 'a', 'e', 'b']), { sayIt: false, hint: 'shoe' });
     await ask('', '🧥 j_ck_t 에 알맞은 글자(차례대로)는?', 'Read and Write B · 낱말 완성', ['a, e', 'e, a', 'o, e', 'a, o'], { sayIt: false, hint: 'jacket' });
+    await ask('', '🍋 l_mon 에 알맞은 글자는?', 'Read and Write B · 낱말 완성', others('e', ['e', 'o', 'a', 'r']), { sayIt: false, hint: 'lemon' });
+    await ask('', '🦁 _ion 에 알맞은 글자는?', 'Read and Write B · 낱말 완성', others('l', ['l', 'b', 'p', 'v']), { sayIt: false, hint: 'lion' });
     await ask('', '👜 _ag 에 알맞은 글자는?', 'Read and Write B · 낱말 완성', others('b', ['b', 'p', 'l', 'v']), { sayIt: false, hint: 'bag' });
     await ask('', '🧢 ca_ 에 알맞은 글자는?', 'Read and Write B · 낱말 완성', others('p', ['p', 't', 'r', 'l']), { sayIt: false, hint: 'cap' });
     await ask('나', '🧢 파란색 모자를 소개하는 문장을 완성해요.', 'Read and Write B · 따라 쓰기', ['My cap is blue.', 'My cap blue is.', 'Cap my is blue.', 'Is my cap blue.'], { me: true });
@@ -2590,8 +2605,10 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Show your favorite things.", '발표 시간이에요! 아끼는 물건을 소개해요.');
     await readLines([['Ruby', 'My cap is blue.', '내 모자는 파란색이에요.'], ['Ruby', 'My shoe is yellow.', '내 신발은 노란색이에요.'], ['Ruby', 'My bag is green.', '내 가방은 초록색이에요.']]);
     await ask('', 'Ruby의 신발은 무슨 색인가요?', 'Ruby의 말을 떠올려 골라요.', ['yellow', 'blue', 'green', 'red'], { sayIt: true });
+    await ask('', 'Ruby의 가방은 무슨 색인가요?', 'Ruby의 말을 떠올려 골라요.', ['green', 'yellow', 'blue', 'red'], { sayIt: true });
+    await ask('', 'Ruby의 모자는 무슨 색인가요?', 'Ruby의 말을 떠올려 골라요.', ['blue', 'green', 'yellow', 'red'], { sayIt: true });
     await say('Ruby', "Let's play Fun Time! Roll the dice and ask.", '미션 말판 놀이를 해요! 주사위를 굴려 물어봐요.');
-    for (const w of shuffle(OBJ).slice(0, 2)) await ask('나', `🎲 주사위: ${({ bag: '👜', shoe: '👟', cap: '🧢', jacket: '🧥' })[w]} ${w}`, '그림의 물건 주인을 물어봐요.', others(`Is this your ${w}?`, OBJ.map(o => `Is this your ${o}?`)), { me: true });
+    for (const w of shuffle(OBJ).slice(0, 3)) await ask('나', `🎲 주사위: ${({ bag: '👜', shoe: '👟', cap: '🧢', jacket: '🧥' })[w]} ${w}`, '그림의 물건 주인을 물어봐요.', others(`Is this your ${w}?`, OBJ.map(o => `Is this your ${o}?`)), { me: true });
     await say('Ruby', 'Now, make your favorite things!', '이제 나의 멋진 물건을 만들어요!', { btn: '소개 카드 만들기 🌟' });
     closeDlg(); openWriter();
   };
@@ -2606,6 +2623,7 @@ NPC.bonus.talk = async () => {
 };
 
 // ---- 4. 문장 블록 (공통) ----
+if (!L.sentences.some(s => s.en === 'Yes, it is. Thank you.')) L.sentences.push({ en: 'Yes, it is. Thank you.', ko: '네, 제 것이에요. 감사해요.' }, { en: 'My shoe is yellow.', ko: '내 신발은 노란색이야.' });
 function stage4() {
   const gd = NPC[GUIDE.id]; placeNPC(GUIDE.id, GUIDE.x, GUIDE.z, GUIDE.face);
   setObj(`🧱 ${GUIDE.where}의 <b>${GUIDE.name}</b>에게 가요`, npcAt(GUIDE.id)); mark(GUIDE.id);

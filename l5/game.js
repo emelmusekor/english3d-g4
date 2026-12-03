@@ -2428,7 +2428,10 @@ function stage1() {
     await say('Hana', "No, it isn't. My watch is blue.", '아니, 내 손목시계가 아니야. 내 손목시계는 파란색이야.', { listen: true });
     await ask('', '물건이 어디에 있는지 묻는 질문은 무엇인가요?', '잘 듣고 골라요.', ['Where is my cap?', 'Is this your cap?', 'What color is it?', 'Can you dance?'], { sayIt: true, hint: 'Where is my ___? = 내 ___ 는 어디에 있지?' });
     await ask('', 'Kaya의 모자는 어디에 있나요?', '잘 듣고 골라요.', plq('in the box'), { sayIt: true });
+    await ask('', 'Hana의 손목시계는 어디에 있나요?', '잘 듣고 골라요.', plq('on the desk'), { sayIt: true });
+    await ask('', 'Ti는 책상 위의 손목시계를 보고 무엇을 물었나요?', '들은 말을 떠올려 골라요.', ['Is this your watch?', 'Where is my watch?', 'Is this your cap?', 'Are you okay?'], { sayIt: true });
     await ask('', 'Hana의 손목시계는 무슨 색인가요?', '잘 듣고 골라요.', ['blue', 'red', 'yellow', 'green'], { sayIt: true });
+    await ask('', '"under the bed"는 무슨 뜻일까요?', '뜻을 골라요.', ['침대 아래', '침대 위', '상자 안', '의자 위'], { sayIt: true, hint: 'under = ~ 아래' });
     await say('Ti', "It's under the bed.", '그것은 침대 아래에 있어. 침대 아래에서 파란 손목시계를 찾아 주세요!', { listen: true, btn: '찾아볼게요!' });
     closeDlg(); s1watch();
   };
@@ -2463,6 +2466,7 @@ function stage2() {
     await say('Mom', "It's on the chair.", '그것은 의자 위에 있어.', { listen: true });
     await say('Jun', 'Thank you.', '감사해요.');
     await ask('', 'Jun의 책은 어디에 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', plq('on the chair').map(x => x), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', '엄마는 Jun에게 어떻게 대답했나요?', '들은 말을 떠올려 골라요.', plq('on the chair'), { sayIt: true });
     await ask('나', 'Jun이 되어 엄마에게 물어봐요.', '알맞은 질문을 고르세요.', ['Where is my book?', 'Is this your book?', 'Where is my cap?', 'Can you dance?'], { me: true });
     closeDlg(); toast('📚 책을 찾았어요!', 1800); s2class();
   };
@@ -2475,6 +2479,8 @@ function s2class() {
     await say('Min', "It's under the desk.", '그것은 책상 아래에 있어.', { listen: true });
     await say('Ara', 'Thank you.', '고마워.');
     await ask('', 'Ara의 지우개는 어디에 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["It's under the desk.", "It's on the desk.", "It's in the bag.", "It's on the bed."], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Ara가 찾는 물건은 무엇인가요?', '잘 듣고 골라요.', ['eraser (지우개)', 'ruler (자)', 'ball (공)', 'watch (손목시계)'], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Min은 Ara에게 어떻게 대답했나요?', '들은 말을 떠올려 골라요.', ["It's under the desk.", "It's on the desk.", "It's in the box.", "It's on the chair."], { sayIt: true });
     await ask('나', 'Min이 되어 대답해요. 지우개는 책상 아래에 있어요.', '알맞은 대답을 고르세요.', ["It's under the desk.", "It's on the desk.", "It's in the box.", "It's on the chair."], { me: true });
     await say('', '', '🏫 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
@@ -2490,6 +2496,8 @@ function stage3() {
     await say('Mom', "It's in the bag.", '그것은 가방 안에 있어.', { listen: true });
     await say('Mom', 'Where is my book?', '내 책은 어디에 있지?', { listen: true });
     await say('Kaya', "It's under the chair.", '그것은 의자 아래에 있어요.', { listen: true });
+    await ask('', 'Kaya의 공은 어디에 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', plq('in the bag'), { sayIt: true });
+    await ask('', 'Mom의 책은 어디에 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', plq('under the chair'), { sayIt: true });
     await say('Dad', 'Where is my watch?', '제 손목시계는 어디에 있어요?', { listen: true });
     await say('Mom', "I don't know.", '저는 모르겠어요.', { listen: true });
     await ask('', '"I don\'t know."는 무슨 뜻일까요?', '잘 듣고 골라요.', ['모르겠어요.', '고마워요.', '안녕하세요.', '괜찮아요.'], { sayIt: false });
@@ -2530,7 +2538,7 @@ function stage5() {
   NPC.moon.talk = async () => {
     mark('moon', false); NPC.moon.talk = null;
     await say('Mr. Moon', "I'm a detective. Read the clues!", '나는 탐정이야. 단서를 읽어 봐요!');
-    for (const w of shuffle(PL).slice(0, 3)) await ask('', `🔍 단서판 그림에 알맞은 어구는? (${({ 'on the desk': '책상 위', 'under the chair': '의자 아래', 'in the box': '상자 안', 'on the bed': '침대 위' })[w]})`, 'Read and Write A · 어구 읽기', others(w, PL), { sayIt: true });
+    for (const w of shuffle(PL).slice(0, 4)) await ask('', `🔍 단서판 그림에 알맞은 어구는? (${({ 'on the desk': '책상 위', 'under the chair': '의자 아래', 'in the box': '상자 안', 'on the bed': '침대 위' })[w]})`, 'Read and Write A · 어구 읽기', others(w, PL), { sayIt: true });
     await say('Mr. Moon', 'Now, look at the pictures!', '이제 그림 칠판을 봐요!', { btn: '가 볼게요!' });
     closeDlg(); s5pics();
   };
@@ -2543,7 +2551,8 @@ function s5pics() {
     await ask('나', '1번 🛏️ ⚽ 공은 어디에 있나요?', 'Read and Write B · 문장 완성', plq('on the bed'), { me: true });
     await ask('나', '2번 🪑 🧢 모자는 어디에 있나요?', 'Read and Write B · 문장 완성', plq('under the chair'), { me: true });
     await ask('나', '3번 🎒 ⌚ 손목시계는 어디에 있나요?', 'Read and Write B · 문장 완성', plq('in the bag'), { me: true });
-    for (const [h, w] of shuffle([['_ink', 'p'], ['_ish', 'f'], ['_uppy', 'p'], ['_at', 'f']]).slice(0, 3)) await ask('', `✏️ ${h} 에 알맞은 첫 글자는? (f / p 소리)`, 'Sounds · 첫소리 쓰기', others(w, ['f', 'p']), { sayIt: false, hint: ({ _ink: 'pink', _ish: 'fish', _uppy: 'puppy', _at: 'fat' })[h] });
+    await ask('나', '4번 📖 ⚽ 공은 어디에 있나요?', 'Read and Write B · 문장 완성', plq('on the desk'), { me: true });
+    for (const [h, w] of shuffle([['_ink', 'p'], ['_ish', 'f'], ['_uppy', 'p'], ['_at', 'f']]).slice(0, 4)) await ask('', `✏️ ${h} 에 알맞은 첫 글자는? (f / p 소리)`, 'Sounds · 첫소리 쓰기', others(w, ['f', 'p']), { sayIt: false, hint: ({ _ink: 'pink', _ish: 'fish', _uppy: 'puppy', _at: 'fat' })[h] });
     await say('Ben', "It's in the bag.", '이제 위치를 읽고 쓸 수 있어요! ⭐');
     nextStage();
   };
@@ -2557,8 +2566,10 @@ function stage6() {
     await say('Ruby', "It's a messy room! Let's clean up.", '방이 어질러졌어요! 같이 정리해요.');
     await readLines([['Ruby', "My ball is on the bed.", '내 공은 침대 위에 있어요.'], ['Ruby', "My cap is under the chair.", '내 모자는 의자 아래에 있어요.'], ['Ruby', "My bag is in the box.", '내 가방은 상자 안에 있어요.']]);
     await ask('', 'Ruby의 모자는 어디에 있나요?', 'Ruby의 말을 떠올려 골라요.', plq('under the chair'), { sayIt: true });
+    await ask('', 'Ruby의 공은 어디에 있나요?', 'Ruby의 말을 떠올려 골라요.', plq('on the bed'), { sayIt: true });
+    await ask('', 'Ruby의 가방은 어디에 있나요?', 'Ruby의 말을 떠올려 골라요.', plq('in the box'), { sayIt: true });
     await say('Ruby', "Let's play Fun Time! Find the cards.", '카드 찾기 놀이를 해요!');
-    for (const [e, w] of shuffle([['⚽', 'ball'], ['🧢', 'cap'], ['🎒', 'bag'], ['📖', 'book']]).slice(0, 2)) await ask('나', `${e} ${w}`, '그림의 물건 위치를 물어봐요.', others(`Where is my ${w}?`, ['ball', 'cap', 'bag', 'book'].map(o => `Where is my ${o}?`)), { me: true });
+    for (const [e, w] of shuffle([['⚽', 'ball'], ['🧢', 'cap'], ['🎒', 'bag'], ['📖', 'book']]).slice(0, 3)) await ask('나', `${e} ${w}`, '그림의 물건 위치를 물어봐요.', others(`Where is my ${w}?`, ['ball', 'cap', 'bag', 'book'].map(o => `Where is my ${o}?`)), { me: true });
     await say('Ruby', 'Now, make your room!', '이제 나의 방을 정리해요!', { btn: '정리 카드 만들기 🌟' });
     closeDlg(); openWriter();
   };
@@ -2573,6 +2584,7 @@ NPC.bonus.talk = async () => {
 };
 
 // ---- 4. 문장 블록 (공통) ----
+if (!L.sentences.some(s => s.en === 'Where is my ball?')) L.sentences.push({ en: 'Where is my ball?', ko: '내 공은 어디에 있지?' }, { en: "I don't know.", ko: '나는 모르겠어.' });
 function stage4() {
   const gd = NPC[GUIDE.id]; placeNPC(GUIDE.id, GUIDE.x, GUIDE.z, GUIDE.face);
   setObj(`🧱 ${GUIDE.where}의 <b>${GUIDE.name}</b>에게 가요`, npcAt(GUIDE.id)); mark(GUIDE.id);

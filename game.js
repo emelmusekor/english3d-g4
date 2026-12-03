@@ -2476,6 +2476,7 @@ function stage1() {
     await say('Navi', 'Hi, Dan. How are you?', '안녕, 댄. 어떻게 지내니?');
     await say('Dan', "I'm fine. How about you?", '나는 잘 지내. 너는 어때?', { listen: true });
     await ask('', '나비가 댄에게 안부를 물을 때 어떤 질문을 했나요?', '알맞은 질문을 고르세요.', HQ, { sayIt: true, hint: 'Hi, Dan. ______?' });
+    await ask('', "Dan은 대답하고 나비에게 되물었어요. 어떤 말이었나요?", '들은 말을 떠올려 골라요.', ['How about you?', 'How are you?', 'Where are you?', 'Who are you?'], { sayIt: true, hint: "I'm fine. ______?" });
     await ask('나', 'Navi가 되어 댄에게 대답해요.', '알맞은 대답을 고르세요.', ["I'm good, thanks.", 'Good night.', 'Goodbye.', "I'm Dan."], { me: true });
     await say('', '', '벤치에 수호가 앉아 있어요. 가서 안부를 물어봐요.', { btn: '가 볼게요!' });
     closeDlg();
@@ -2490,6 +2491,7 @@ function s1suho() {
     await say('Navi', 'Hi, Suho. How are you?', '안녕, 수호야. 어떻게 지내니?');
     await say('Suho', 'Not so good.', '별로야.', { listen: true });
     await ask('', '수호의 기분은 어떤가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Not so good.', "I'm great.", "I'm fine.", "I'm good."], { sayIt: false, hint: '🔊 다시 듣기를 눌러 보세요.' });
+    await ask('', '"Not so good."은 무슨 뜻일까요?', '뜻을 골라요.', ['별로야.', '아주 좋아.', '잘 지내.', '안녕.'], { sayIt: true, hint: 'not = 아니다' });
     await say('', '', '앗, 수호의 그림 종이가 바람에 날아갔대요! 꽃밭에서 찾아 주세요.', { btn: '찾아올게요!' });
     closeDlg(); s1paper();
   };
@@ -2504,6 +2506,7 @@ function s1paper() {
       mark('suho', false); NPC.suho.talk = null; held = null; refreshHUD(); good();
       await say('Dan', 'Look!', '봐!');
       await say('Suho', 'Oh! Come here. Thank you.', '아! 이리로 와. 고마워.', { listen: true });
+      await ask('', '수호는 고맙다는 뜻으로 어떤 말을 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Thank you.', 'Good night.', 'Goodbye.', 'Look!'], { sayIt: true, hint: '🔊 다시 듣기' });
       flash(); beep('star'); toast('🎉 수호가 활짝 웃어요!', 2200);
       closeDlg(); placeNPC('kaya', -4.5, 11.5, Math.PI * 0.9); s1kaya();
     };
@@ -2531,6 +2534,9 @@ function stage2() {
     await ask('', 'Jina의 기분은 어떤가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Not bad.', "I'm great.", 'Not good.', "I'm fine."], { sayIt: false, hint: '🔊 다시 듣기' });
     await say('Mr. Park', "I'm good, thanks.", '나는 잘 지내, 고마워.', { listen: true });
     await ask('나', 'Jina가 "How are you?"라고 물었어요. 나는 어떻게 대답할까요?', '알맞은 대답을 고르세요.', ["I'm good, thanks.", 'Good night.', 'Good morning.', 'Goodbye.'], { me: true });
+    await say('Mr. Park', 'Good evening. How are you?', '안녕. 어떻게 지내니? (저녁 인사)');
+    await say('Jina', "I'm fine.", '저는 잘 지내요.', { listen: true });
+    await ask('', 'Jina는 어떻게 대답했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["I'm fine.", 'Not so good.', "I'm great.", 'Not bad.'], { sayIt: false, hint: '🔊 다시 듣기' });
     closeDlg(); toast('🙌 하이파이브!', 1800);
     s2class();
   };
@@ -2544,6 +2550,10 @@ function s2class() {
     await say('Ben', 'Not good.', '좋지는 않아.', { listen: true });
     await ask('', 'Ben의 기분은 어떤가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Not good.', "I'm great.", "I'm fine.", 'Not bad.'], { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('나', 'Gina가 "How about you?"라고 물었어요. 나는 어떻게 대답할까요?', '알맞은 대답을 고르세요.', ["I'm great.", 'Good evening.', 'Thank you.', 'Goodbye.'], { me: true });
+    await say('Ben', 'Good afternoon. How are you?', '안녕. 어떻게 지내니? (오후 인사)');
+    await say('Gina', 'Not so good.', '별로야.', { listen: true });
+    await ask('', 'Gina의 기분은 어떤가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Not so good.', "I'm great.", "I'm fine.", 'Not bad.'], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('나', 'Ben이 "How are you?"라고 물었어요. 나는 어떻게 대답할까요?', '알맞은 대답을 고르세요.', ['Not bad.', 'Good night.', 'Thank you.', 'Goodbye.'], { me: true });
     await say('', '', '🏫 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2565,6 +2575,7 @@ function s3guard() {
   NPC.guard.talk = async () => {
     mark('guard', false); NPC.guard.talk = null; setTime('morning');
     await ask('나', 'Bruno가 되어 인사해요. 지금은 아침이에요. 🌅', '알맞은 인사를 고르세요.', GREET, { me: true, noShuffle: false, hint: 'morning = 아침' });
+    await ask('', '"morning"은 무슨 뜻일까요?', '뜻을 골라요.', ['아침', '오후', '저녁', '밤'], { sayIt: true });
     await say('Guard', 'Good morning. How are you?', '안녕. 어떻게 지내니?');
     await ask('나', 'Bruno가 되어 대답해요.', '알맞은 대답을 고르세요.', ["I'm great, thanks.", 'Good night.', 'Good morning.', 'Goodbye.'], { me: true });
     closeDlg(); s3guard2();
@@ -2576,6 +2587,7 @@ function s3guard2() {
     mark('guard2', false); NPC.guard2.talk = null; setTime('afternoon');
     await ask('나', '이제 해가 높이 떴어요. 오후에는 어떻게 인사할까요? ☀️', '알맞은 인사를 고르세요.', ['Good afternoon.', 'Good morning.', 'Good evening.', 'Good night.'], { me: true, hint: 'afternoon = 오후' });
     await say('Guard', 'Good afternoon.', '안녕.');
+    await ask('', '"afternoon"은 무슨 뜻일까요?', '뜻을 골라요.', ['오후', '아침', '저녁', '밤'], { sayIt: true });
     closeDlg(); s3hana();
   };
 }
@@ -2587,6 +2599,7 @@ function s3hana() {
     await ask('나', '하늘이 붉게 물들었어요. Hana에게 저녁 인사를 해요. 🌇', '알맞은 인사를 고르세요.', ['Good evening, Hana.', 'Good morning, Hana.', 'Good afternoon, Hana.', 'Good night, Hana.'], { me: true, hint: 'evening = 저녁' });
     await say('Hana', 'Good evening, Bruno. How are you?', '안녕, 브루노. 어떻게 지내니?');
     await ask('나', 'Bruno가 되어 대답해요.', '알맞은 대답을 고르세요.', ["I'm good, thanks.", 'Good night.', 'Good evening, Hana.', 'Goodbye.'], { me: true });
+    await ask('', 'Hana는 Bruno에게 저녁 인사 뒤에 무엇을 물었나요?', '들은 말을 떠올려 골라요.', HQ, { sayIt: true, hint: 'Good evening, Bruno. ______?' });
     await say('Hana', 'Hi, Mo. How are you?', '안녕, 모. 어떻게 지내니?');
     await say('Mo', 'Not so good.', '별로야.', { listen: true });
     await ask('', 'Mo의 기분은 어떤가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Not so good.', "I'm great.", "I'm fine.", "I'm good."], { sayIt: false, hint: '🔊 다시 듣기' });
@@ -2600,6 +2613,7 @@ function s3night() {
     mark('owl', false); NPC.owl.talk = null; setTime('night');
     await ask('나', '별이 반짝이는 밤이에요. 올빼미에게 인사해요. 🌙', '알맞은 인사를 고르세요.', ['Good night.', 'Good morning.', 'Good afternoon.', 'Good evening.'], { me: true, hint: 'night = 밤' });
     await say('Owl', 'Good night!', '잘 자!');
+    await ask('', '"night"은 무슨 뜻일까요?', '뜻을 골라요.', ['밤', '아침', '오후', '저녁'], { sayIt: true });
     await say('Owl', "Let's sing the song. Good Morning!", '노래를 불러요. Good Morning!');
     await ask('Owl', 'Good morning, good morning, good morning. How are you?', '🎵 노래 ① 알맞은 노랫말을 골라요 (듣고 고르기)', others("I'm fine. Thank you.", ["I'm fine. Thank you.", 'Not so good. Oh, my!', "I'm great. Oh, yeah!", 'Good night.']), { speakQ: true, listen: true, sayIt: true });
     await ask('Owl', 'Good afternoon, good afternoon, good afternoon. How are you?', '🎵 노래 ② 알맞은 노랫말을 골라요', others('Not so good. Oh, my!', ["I'm fine. Thank you.", 'Not so good. Oh, my!', "I'm great. Oh, yeah!", 'Good night.']), { speakQ: true, listen: true, sayIt: true });
@@ -2611,6 +2625,7 @@ function s3night() {
 
 // ---- 4. 문장 블록 ----
 const BLK = { x: 0, z: 2 };
+if (!L.sentences.some(s => s.en === "I'm good, thanks.")) L.sentences.push({ en: "I'm good, thanks.", ko: '나는 잘 지내, 고마워.' }, { en: 'Good evening. How are you?', ko: '안녕. 어떻게 지내니? (저녁 인사)' });
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
   setObj('🧱 공원 가운데의 <b>Kaya</b>에게 가요', npcAt('kaya')); mark('kaya');
@@ -2671,6 +2686,7 @@ function stage5() {
     await say('Mo', 'Not bad.', '나쁘지 않아. (문자)');
     await ask('', 'Hana는 어떻게 답했나요? 문자를 떠올려 골라요.', 'Read and Write A · 문자 읽기', ["I'm fine.", 'Not bad.', 'Not good.', "I'm great."], { sayIt: false, hint: '휴대폰 화면의 노란 말풍선' });
     await ask('', 'Mo의 문자는 무엇인가요?', 'Read and Write A · 문자 읽기', ['Not bad.', "I'm fine.", "I'm great.", 'Not so good.'], { sayIt: false, hint: '휴대폰 화면의 파란 말풍선' });
+    await ask('', 'Bruno의 문자는 무엇인가요?', 'Read and Write A · 문자 읽기', ['How are you?', "I'm fine.", 'Not bad.', 'Good night.'], { sayIt: false, hint: '휴대폰 화면의 첫 말풍선' });
     await ask('', '😟 이 얼굴에 알맞은 말은?', '기분을 나타내는 말을 골라요.', ['Not good.', "I'm great.", "I'm good.", "I'm fine."], { sayIt: true });
     await say('Hana', "Now, let's look at the picture board!", '이제 그림판을 봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hana', WHEEL.x - 3.4, WHEEL.z + 0.6, -Math.PI / 2); s5wheel();
@@ -2683,6 +2699,8 @@ function s5wheel() {
     await say('Hana', 'Read and Write B. Good ______.', '그림을 보고 알맞은 낱말을 골라요.');
     const pics = [['🐓 1번 그림: 닭이 울고 해가 떠요', 'morning'], ['🏠 2번 그림: 해가 높이 떠 있어요', 'afternoon'], ['🌇 3번 그림: 저녁 노을이에요', 'evening'], ['🦉 4번 그림: 달과 올빼미예요', 'night']];
     for (const [pic, w] of pics) await ask('', `Good ______.`, pic, others(w, ['morning', 'afternoon', 'evening', 'night'], 3), { sayIt: false, hint: pic.split(': ')[1] });
+    await say('Hana', 'Read and Write C. d, t sounds!', '소리와 철자! 그림에 알맞은 낱말을 골라요.');
+    for (const [pic, w] of [['🐶 개', 'dog'], ['🐯 호랑이', 'tiger'], ['🪆 인형', 'doll']]) await ask('', pic + '의 낱말은?', '첫소리 d, t를 떠올려 골라요.', others(w, ['dog', 'tiger', 'doll', 'tall', 'duck', 'tent'], 3), { sayIt: true, hint: 'd = doll, dog / t = tall, tiger' });
     await say('Hana', 'Good morning. Good afternoon. Good evening. Good night.', '이제 하루 인사를 모두 읽을 수 있어요! ⭐');
     nextStage();
   };
@@ -2696,8 +2714,10 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Make your feeling graph.", '발표 시간이에요! 내 기분 그래프를 만들어 봐요.');
     await readLines([['Ruby', "Good morning. I'm great.", '아침: 아주 좋아요.'], ['Ruby', "Good afternoon. I'm good.", '오후: 좋아요.'], ['Ruby', 'Good evening. Not bad.', '저녁: 나쁘지 않아요.'], ['Ruby', 'Good night. Not good.', '밤: 별로예요.']]);
     await ask('', 'Ruby는 저녁에 어떤 기분이에요?', 'Ruby의 말을 떠올려 골라요.', ['Not bad.', "I'm great.", "I'm good.", 'Not good.'], { sayIt: false });
+    await ask('', 'Ruby는 아침에 어떤 기분이에요?', 'Ruby의 말을 떠올려 골라요.', ["I'm great.", "I'm good.", 'Not bad.', 'Not good.'], { sayIt: false });
+    await ask('', 'Ruby는 오후에 어떤 기분이에요?', 'Ruby의 말을 떠올려 골라요.', ["I'm good.", "I'm great.", 'Not bad.', 'Not good.'], { sayIt: false });
     await say('Ruby', "Let's play Fun Time! Look at the card.", '카드놀이를 해요! 카드를 봐요.');
-    for (const [k, g, ko, e] of shuffle(TIMEKEYS).slice(0, 2)) await ask('나', `🃏 카드: ${e} ${ko}`, '카드에 맞게 인사해 볼까요?', others(g, GREET), { me: true });
+    for (const [k, g, ko, e] of shuffle(TIMEKEYS).slice(0, 3)) await ask('나', `🃏 카드: ${e} ${ko}`, '카드에 맞게 인사해 볼까요?', others(g, GREET), { me: true });
     await say('Ruby', 'Now, make your own graph!', '이제 나만의 그래프를 만들어요!', { btn: '그래프 만들기 📊' });
     closeDlg(); openWriter();
   };

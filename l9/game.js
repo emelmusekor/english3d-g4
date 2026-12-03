@@ -2463,6 +2463,7 @@ function s1hana() {
     await say('Ti', 'Hana, what are you doing?', '하나야, 너는 무엇을 하고 있니?');
     await say('Hana', "I'm dancing. Ti, can you dance?", '나는 춤을 추고 있어. 티, 너는 춤을 출 수 있니?', { listen: true });
     await say('Ti', 'Yes, I can. I can dance!', '응, 출 수 있어. 나는 춤을 출 수 있어!');
+    await ask('', 'Ti는 무엇을 할 수 있다고 했나요?', '이야기를 떠올려 골라요.', ['I can dance!', 'I can swim!', 'I can sing!', 'I can cook!'], { sayIt: true });
     await ask('나', 'Hana가 되어 Ti에게 대답해요.', '알맞은 대답을 고르세요.', others("I'm dancing.", DO4.concat(["I'm cooking."]).filter(x => x !== "I'm dancing.")), { me: true, hint: 'dancing = 춤추기' });
     closeDlg(); s1ruby();
   };
@@ -2474,6 +2475,7 @@ function s1ruby() {
     await say('Ti', 'Ruby? What are you doing?', '루비? 너는 무엇을 하고 있니?');
     await say('Ruby', "Hi, Ti. I'm drawing a picture.", '안녕, 티. 나는 그림을 그리고 있어.', { listen: true });
     await say('Ti', 'Wow, great!', '와, 대단해!');
+    await ask('', 'Wow, great! 는 무슨 뜻일까요?', '말의 뜻을 골라요.', ['와, 대단해!', '와, 늦었어!', '와, 배고파!', '와, 졸려!'], { sayIt: true });
     await ask('', 'Ruby는 무엇을 하고 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("I'm drawing a picture.", DO4), { sayIt: false, hint: '🔊 다시 듣기' });
     closeDlg(); s1kaya();
   };
@@ -2487,6 +2489,7 @@ function s1kaya() {
     await say('Ti', "It's twelve o'clock. I'm hungry.", '12시야. 나는 배고파.');
     await say('Kaya', "It's time for lunch. Let's go.", '점심 먹을 시간이야. 가자.');
     await ask('', 'Kaya는 무엇을 하고 있었나요?', '이야기를 떠올려 골라요.', others("I'm reading a book.", DO4), { sayIt: true });
+    await ask('', "It's time for lunch. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['점심 먹을 시간이야.', '저녁 먹을 시간이야.', '학교 갈 시간이야.', '잘 시간이야.'], { sayIt: true });
     await say('', '', '🏃 Look and Think 완료! 동작은 "What are you doing?"로 물어요.', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2503,6 +2506,7 @@ function stage2() {
     await say('Jun', 'Okay.', '네.');
     await ask('', 'Jun은 무엇을 하고 있었나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("I'm reading a book.", ["I'm reading a book.", "I'm playing a game.", "I'm drawing a picture.", "I'm cooking."]), { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('', "Mom이 부른 까닭은? It's time for ______.", '이야기를 떠올려 골라요.', others('dinner', ['dinner', 'school', 'bed', 'lunch']), { sayIt: true });
+    await ask('', "I'm reading a book. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['나는 책을 읽고 있어요.', '나는 게임을 하고 있어요.', '나는 요리하고 있어요.', '나는 춤추고 있어요.'], { sayIt: true });
     closeDlg(); toast('📖 책 읽기 끝!', 1800);
     s2call();
   };
@@ -2515,6 +2519,7 @@ function s2call() {
     await say('Minho', "I'm playing a game. What are you doing?", '나는 게임을 하고 있어. 너는 무엇을 하고 있니?', { listen: true });
     await ask('', 'Minho는 무엇을 하고 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("I'm playing a game.", ["I'm playing a game.", "I'm reading a book.", "I'm drawing a picture.", "I'm dancing."]), { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('나', 'Girl이 되어 Minho에게 대답해요. 그림을 그리고 있어요.', '알맞은 대답을 고르세요.', others("I'm drawing a picture.", DO4.concat(["I'm cooking."])), { me: true });
+    await ask('', 'What are you doing? 은 무슨 뜻일까요?', '질문의 뜻을 골라요.', ['너는 무엇을 하고 있니?', '지금 몇 시니?', '오늘이 무슨 요일이니?', '기분이 어떠니?'], { sayIt: true });
     await say('', '', '📱 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2530,6 +2535,7 @@ function stage3() {
     await say('Suho', "Suji, what's Dad doing?", '수지야, 아빠는 무엇을 하고 계시니?');
     await say('Suji', "He's cooking.", '그는 요리하고 계셔.', { listen: true });
     await ask('', '수지는 아빠가 무엇을 하고 계시다고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("He's cooking.", HE), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "He's cooking. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['그는 요리하고 있어요.', '그녀는 요리하고 있어요.', '그는 춤추고 있어요.', '그는 TV를 보고 있어요.'], { sayIt: true });
     await say('Suho', "I'm hungry, Dad. It's good! Where is Mom? What's she doing?", '배고파요, 아빠. 좋아요! 엄마는 어디 계세요? 그녀는 무엇을 하고 계세요?');
     await say('Dad', "She's making a doll.", '그녀는 인형을 만들고 있어.', { listen: true });
     await ask('', '엄마는 무엇을 하고 계신가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("She's making a doll.", SHE), { sayIt: false, hint: '🔊 다시 듣기' });
@@ -2542,6 +2548,7 @@ function s3mom() {
     mark('mom', false); NPC.mom.talk = null;
     await say('Mom', "Look! It's a cat doll. It's twelve o'clock. What's Suji doing?", '봐! 고양이 인형이야. 12시네. 수지는 무엇을 하고 있니?');
     await ask('나', 'Suho가 되어 대답해요. 수지는 자전거를 타고 있어요.', '알맞은 대답을 고르세요.', others("She's riding a bike.", SHE), { me: true, hint: 'riding = 타고 있는' });
+    await ask('나', 'Suho가 되어 대답해요. 수지가 케이크를 만들고 있어요.', '알맞은 대답을 고르세요.', others("She's making a cake.", SHE), { me: true, hint: 'making = 만들고 있는' });
     closeDlg(); s3dad();
   };
 }
@@ -2554,6 +2561,7 @@ function s3dad() {
     await say('Suji', 'Suho, come here!', '수호야, 이리로 와!');
     await say('Suho', 'Happy birthday, Suji!', '생일 축하해, 수지야!');
     await ask('', '수호는 무엇을 하고 있었나요?', '잘 듣고 골라요.', others("He's watching TV.", HE), { sayIt: true });
+    await ask('', "She's making a doll. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['그녀는 인형을 만들고 있어요.', '그녀는 케이크를 만들고 있어요.', '그는 인형을 만들고 있어요.', '그녀는 자전거를 타고 있어요.'], { sayIt: true });
     await say('', '', '🎵 이제 언덕의 세 자리를 돌며 노래를 불러요!', { btn: '좋아요!' });
     closeDlg(); s3song(0);
   };
@@ -2566,12 +2574,14 @@ function s3song(k) {
     await say(nm, he ? "What's he doing?" : "What's she doing?", he ? '그는 무엇을 하고 있니?' : '그녀는 무엇을 하고 있니?', { listen: true });
     await say(nm, s.ph, s.ko2, { listen: true });
     await ask('', `🎵 노래 ${k + 1} · ${he ? "He's" : "She's"} ______.`, '노랫말에 알맞은 말을 골라요. (🔊 다시 듣기)', others(s.ph.replace(/^(He|She)'s /, '').replace('.', ''), ['making a cake', 'riding a bike', 'watching TV', 'cooking', 'making a doll']).map(x => x), { sayIt: true, hint: `${s.label.slice(0, 2)} 이 자리의 그림을 봐요` });
+    await ask('', `🎵 노래 ${k + 1} · ${s.ph} 은 무슨 뜻일까요?`, '문장의 뜻을 골라요.', others(s.ko2, STATIONS.map(x => x.ko2).concat(['그녀는 춤추고 있어.'])), { sayIt: false, hint: `${s.label.slice(0, 2)} 이 자리의 그림을 봐요` });
     if (k < 2) { closeDlg(); s3song(k + 1); }
     else { await say('Tom', 'Wow! Great singing!', '와! 노래 잘했어!'); nextStage(); }
   };
 }
 
 // ---- 4. 문장 블록 ----
+if (!L.sentences.some(x => x.en === "I'm reading a book.")) L.sentences.push({ en: "I'm reading a book.", ko: '나는 책을 읽고 있어.' }, { en: "He's cooking.", ko: '그는 요리하고 있어.' });
 const BLK = { x: 0, z: 2 };
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
@@ -2629,7 +2639,7 @@ function stage5() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', 'Look at the monitors! What are they doing?', '방송실 화면을 봐요! 무엇을 하고 있을까요?');
-    for (const [e, w] of [ACTS[0], ACTS[2], ACTS[4]]) await ask('', `${e} 화면 속 모습에 알맞은 말은?`, 'Read and Write A · 방송실 화면', others(w, ACTS.map(a => a[1])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
+    for (const [e, w] of ACTS) await ask('', `${e} 화면 속 모습에 알맞은 말은?`, 'Read and Write A · 방송실 화면', others(w, ACTS.map(a => a[1])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
     await say('Hana', "Now, let's make -ing words!", '이제 -ing 낱말을 만들어 봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hana', INGB.x - 3.4, INGB.z + 0.6, -Math.PI / 2); s5ing();
   };
@@ -2639,7 +2649,7 @@ function s5ing() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', 'Read and Write B. Add -ing!', '낱말 뒤에 ing를 붙여요.');
-    for (const [w, ing] of [['watch', 'watching'], ['play', 'playing'], ['read', 'reading']]) await ask('', `${w} + ing = ?`, '알맞은 낱말을 골라요.', others(ing, [ing, w + 'ng', w.slice(0, -1) + 'ing', w + 'eing']), { sayIt: true, hint: `${w}에 ing를 붙여요` });
+    for (const [w, ing] of [['watch', 'watching'], ['play', 'playing'], ['read', 'reading'], ['cook', 'cooking']]) await ask('', `${w} + ing = ?`, '알맞은 낱말을 골라요.', others(ing, [ing, w + 'ng', w.slice(0, -1) + 'ing', w + 'eing']), { sayIt: true, hint: `${w}에 ing를 붙여요` });
     await ask('', "I'm cooking. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['나는 요리하고 있어요.', '나는 책을 읽고 있어요.', '나는 TV를 보고 있어요.', '나는 춤추고 있어요.'], { sayIt: false });
     await say('Hana', "I'm watching TV. He's cooking.", '이제 동작 문장을 읽을 수 있어요! ⭐');
     nextStage();
@@ -2654,6 +2664,8 @@ function stage6() {
     await say('Mina', "It's Show and Tell! Make a doll with recycled things.", '발표 시간이에요! 재활용품으로 인형을 만들어 봐요.');
     await say('Mina', "This is my doll. He's cooking.", '내 인형이에요. 그는 요리하고 있어요.');
     await ask('', '요리사 인형을 소개하는 말은?', '알맞은 문장을 골라요.', others("He's cooking.", ["He's cooking.", "He's dancing.", "He's watching TV.", "He's reading a book."]), { sayIt: true });
+    await ask('', '요리사 인형은 누구인가요? (He / She)', '알맞은 낱말을 골라요.', ['He', 'She', 'I', 'We'], { sayIt: true });
+    await ask('', "This is my doll. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['내 인형이에요.', '내 공이에요.', '내 책이에요.', '내 가방이에요.'], { sayIt: true });
     await say('Mina', "Let's play Fun Time! Say one word each: 3, 2, 1!", '한마음으로 말해요! 한 낱말씩 이어 말해요: 3, 2, 1!');
     await orderTask('Mina', "한 낱말씩 순서대로 눌러요. (🔊 소리가 나요)", "I'm ... a picture.", ["I'm", 'drawing', 'a', 'picture.']);
     await say('Mina', 'Now, make your own dolls!', '이제 나만의 인형 발표 카드를 만들어요!', { btn: '인형 카드 만들기 🧸' });

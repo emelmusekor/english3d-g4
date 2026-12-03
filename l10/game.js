@@ -2430,6 +2430,7 @@ function stage1() {
     await say('Suji', 'Yes, please.', '네, 주세요.');
     await say('Ti', 'I like chicken. I like chicken!', '저는 닭고기를 좋아해요. 저는 닭고기를 좋아해요!');
     await ask('', 'Dad가 Suho에게 한 질문은 무엇인가요?', '잘 듣고 골라요.', others(wantQ('noodles'), [wantQ('noodles'), 'What time is it?', 'How are you?', "What's your name?"]), { sayIt: true });
+    await ask('', "I'm hungry. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['저는 배고파요.', '저는 배불러요.', '저는 졸려요.', '저는 늦었어요.'], { sayIt: true });
     await say('', '', '부엌에서 국수·피자·치킨 접시를 식탁으로 가져다 주세요!', { btn: '가져올게요!' });
     closeDlg(); s1dishes();
   };
@@ -2451,6 +2452,7 @@ function s1dishes() {
         await say('Ti', "No, I'm not.", '아니, 괜찮지 않아.', { listen: true });
         await ask('', 'Ti는 어떤 음식을 좋아하나요?', '이야기를 떠올려 골라요.', others('I like chicken.', ['I like chicken.', 'I like noodles.', 'I like pizza.', 'I like apple pie.']), { sayIt: true });
         await ask('나', 'Suji가 되어 Ti에게 치킨을 권해요.', '알맞은 질문을 고르세요.', others(wantQ('chicken'), [wantQ('chicken'), wantQ('noodles'), wantQ('pizza'), wantQ('juice')]), { me: true, hint: 'some = 좀, 조금' });
+        await ask('', "No, I'm not. 은 어떤 질문의 대답일까요?", '알맞은 질문을 골라요.', ['Are you okay?', 'Do you want some pizza?', 'What time is it?', "What's your name?"], { sayIt: true });
         await say('Ti', 'Yes, please!', '네, 주세요!');
         await say('', '', '🍽️ Look and Think 완료! 음식을 권할 때는 "Do you want some ...?" 하고 물어요.', { btn: '다음 미션 ▶' });
         nextStage();
@@ -2469,6 +2471,7 @@ function stage2() {
     await say('Gina', "No, thanks. I'm full.", '아니요, 괜찮아요. 배불러요.', { listen: true });
     await ask('', 'Dad는 무엇을 권했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(wantQ('apple pie'), [wantQ('apple pie'), wantQ('pizza'), wantQ('noodles'), wantQ('juice')]), { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('', 'Gina는 어떻게 대답했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("No, thanks. I'm full.", YN), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "I'm full. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['저는 배불러요.', '저는 배고파요.', '저는 졸려요.', '저는 기뻐요.'], { sayIt: true });
     closeDlg(); toast('🥧 맛있는 냄새!', 1800);
     s2juice();
   };
@@ -2482,6 +2485,7 @@ function s2juice() {
     await say('Wom', 'Do you want some orange juice?', '오렌지 주스를 좀 먹고 싶니?', { listen: true });
     await ask('나', 'Boy가 되어 대답해요. 주스가 마시고 싶어요.', '알맞은 대답을 고르세요.', others('Yes, please.', YN), { me: true });
     await say('Boy', 'Thank you.', '고맙습니다.');
+    await ask('', 'Wom은 무엇을 권했나요?', '이야기를 떠올려 골라요.', others(wantQ('orange juice'), [wantQ('orange juice'), wantQ('pizza'), wantQ('noodles'), wantQ('bread')]), { sayIt: true });
     await say('', '', '🍊 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2495,6 +2499,7 @@ function stage3() {
     await say('Mom', 'Help yourself. Do you want some turkey?', '마음껏 먹어라. 칠면조 요리를 좀 먹고 싶니?', { listen: true });
     await say('Bruno', 'Wow! Yes, please!', '와! 네, 주세요.');
     await ask('', 'Ruby의 엄마는 무엇을 권했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(wantQ('turkey'), [wantQ('turkey'), wantQ('bread'), wantQ('pizza'), wantQ('juice')]), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Help yourself. 는 무슨 뜻일까요?', '말의 뜻을 골라요.', ['마음껏 드세요.', '도와주세요.', '조심하세요.', '안녕히 가세요.'], { sayIt: true });
     closeDlg(); s3ruby();
   };
 }
@@ -2509,6 +2514,7 @@ function s3ruby() {
     await say('Ruby', 'Do you want some apple pie?', '사과파이를 좀 먹고 싶니?');
     await say('Dan', "No, thanks. I'm full.", '아니, 괜찮아. 나는 배불러.', { listen: true });
     await ask('', 'Dan은 어떻게 대답했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("No, thanks. I'm full.", YN), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Here you are. 는 언제 쓰는 말일까요?', '알맞은 뜻을 골라요.', ['물건을 건넬 때 "여기 있어."', '인사할 때 "안녕."', '헤어질 때 "잘 가."', '사과할 때 "미안해."'], { sayIt: true });
     closeDlg(); s3hana();
   };
 }
@@ -2520,6 +2526,7 @@ function s3hana() {
     await say('Hana', "It's songpyeon. Help yourself.", '그것은 송편이에요. 마음껏 드세요.', { listen: true });
     await say('Bruno', 'Mmm... Good!', '음... 괜찮네!');
     await ask('', 'Hana가 권한 음식은 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others("It's songpyeon.", ["It's songpyeon.", "It's pizza.", "It's bread.", "It's turkey."]), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "It's songpyeon. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['그것은 송편이에요.', '그것은 피자예요.', '그것은 빵이에요.', '그것은 국수예요.'], { sayIt: false });
     await say('', '', '🎵 이제 언덕의 세 자리를 돌며 Help Yourself 노래를 불러요!', { btn: '좋아요!' });
     closeDlg(); s3song(0);
   };
@@ -2532,12 +2539,14 @@ function s3song(k) {
     await say(nm, 'Help yourself!', '마음껏 먹어!', { listen: true });
     await say(nm, wantQ(s.food), s.ko + '을(를) 좀 먹고 싶니?', { listen: true });
     await ask('나', `🎵 노래 ${k + 1} · ${s.yes ? '먹고 싶어요 😋' : '배불러요 😌'}`, '알맞은 대답을 골라요.', others(s.yes ? 'Yes, please.' : "No, thanks. I'm full.", YN), { me: true, hint: s.yes ? 'yes = 네' : 'full = 배부른' });
+    await ask('', `🎵 노래 ${k + 1} · ${wantQ(s.food)} 는 무슨 뜻일까요?`, '질문의 뜻을 골라요.', others(s.ko + '을(를) 좀 먹고 싶니?', STATIONS.map(x => x.ko + '을(를) 좀 먹고 싶니?').concat(['주스를 좀 먹고 싶니?'])), { sayIt: false });
     if (k < 2) { closeDlg(); s3song(k + 1); }
     else { await say('Ivy', 'Oh, thank you! Great singing!', '아, 고마워! 노래 잘했어!'); nextStage(); }
   };
 }
 
 // ---- 4. 문장 블록 ----
+if (!L.sentences.some(x => x.en === "Help yourself.")) L.sentences.push({ en: "Help yourself.", ko: '마음껏 드세요.' }, { en: "Do you want some juice?", ko: '주스를 좀 먹고 싶니?' });
 const BLK = { x: 0, z: 2 };
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
@@ -2595,7 +2604,7 @@ function stage5() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', 'Look at the menu! What do you want?', '메뉴판을 봐요! 무엇을 먹고 싶나요?');
-    for (const [e, w] of [FOOD[1], FOOD[2], FOOD[5]]) await ask('', `${e} 메뉴판에서 이 음식의 이름은?`, 'Read and Write A · 메뉴판', others(w, FOOD.map(f => f[1])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
+    for (const [e, w] of FOOD.slice(0, 6)) await ask('', `${e} 메뉴판에서 이 음식의 이름은?`, 'Read and Write A · 메뉴판', others(w, FOOD.map(f => f[1])), { sayIt: true, hint: `${e} 그림을 찾아봐요` });
     await say('Hana', "Now, let's make words with the pieces!", '이제 낱말 조각으로 낱말을 만들어 봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hana', PIECE.x - 3.4, PIECE.z + 0.6, -Math.PI / 2); s5piece();
   };
@@ -2620,6 +2629,7 @@ function stage6() {
     await say('Mia', "It's Show and Tell! Make your dream lunch.", '발표 시간이에요! 내가 먹고 싶은 급식을 만들어 봐요.');
     await say('Mia', 'Do you want some chicken?', '치킨을 좀 먹고 싶니?');
     await ask('나', '친구가 되어 대답해요. 치킨이 먹고 싶어요.', '알맞은 대답을 고르세요.', others('Yes, please.', YN), { me: true });
+    await ask('', '배가 부를 때 하는 말은?', '알맞은 대답을 고르세요.', others("No, thanks. I'm full.", YN), { sayIt: true });
     await say('Mia', "Let's play Fun Time! Roll the dice!", '주사위 놀이를 해요! 주사위를 굴려요!');
     await ask('나', '🎲 주사위 눈 5! 🧃 주스예요. 친구에게 권해요.', '알맞은 질문을 고르세요.', others(wantQ('juice'), [wantQ('juice'), wantQ('pizza'), wantQ('noodles'), wantQ('chicken')]), { me: true });
     await ask('나', '🎲 주사위 눈 6! 🍗 치킨이에요. 친구에게 권해요.', '알맞은 질문을 고르세요.', others(wantQ('chicken'), [wantQ('chicken'), wantQ('pizza'), wantQ('noodles'), wantQ('juice')]), { me: true });

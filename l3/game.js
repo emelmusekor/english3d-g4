@@ -2432,6 +2432,7 @@ function stage1() {
     await say('Hana', "No, I'm not. I can't dance.", '아니, 괜찮지 않아. 나는 춤을 출 수 없어.', { listen: true });
     await ask('', '수호는 하나에게 어떤 질문을 했나요?', '잘 듣고 골라요.', ['Are you okay?', 'Are you happy?', 'How are you?', "What's your name?"], { sayIt: true, hint: 'okay = 괜찮은' });
     await ask('', 'Hana가 "No, I\'m not."이라고 했어요. 무슨 뜻일까요?', '알맞은 뜻을 골라요.', ['아니, 괜찮지 않아.', '응, 괜찮아.', '나는 행복해.', '만나서 반가워.'], { sayIt: false });
+    await ask('', '"I can\'t dance."는 무슨 뜻일까요?', '뜻을 골라요.', ['나는 춤을 출 수 없어.', '나는 춤을 출 수 있어.', '나는 행복해.', '나는 배고파.'], { sayIt: true, hint: "can't = 할 수 없다" });
     await say('', '', '하나가 발목을 다쳤대요! 저쪽 구급상자에서 얼음 팩을 찾아 주세요.', { btn: '찾아올게요!' });
     closeDlg(); s1ice();
   };
@@ -2459,6 +2460,7 @@ function s1ruby() {
     await say('Ti', "Don't worry. I can help you. Look!", '걱정하지 마. 내가 너를 도울 수 있어. 봐!');
     await say('Ruby', 'Thank you.', '고마워.', { listen: true });
     await ask('', 'Suho는 Ruby에게 무엇을 물었나요?', '잘 듣고 골라요.', ['Are you angry?', 'Are you sad?', 'Are you hungry?', 'Are you tired?'], { sayIt: true, hint: 'angry = 화난' });
+    await ask('', 'Ti는 Ruby에게 무엇이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["Don't worry.", 'Good night.', 'Nice to meet you.', 'See you.'], { sayIt: true, hint: 'worry = 걱정하다' });
     await ask('나', 'Ruby가 되어 대답해요. Suho가 "Are you angry?"라고 물었어요.', '알맞은 대답을 고르세요.', ['Yes, I am.', 'Good morning.', 'Nice to meet you.', 'See you.'], { me: true });
     closeDlg(); s1kaya();
   };
@@ -2470,6 +2472,7 @@ function s1kaya() {
     await say('Ti', 'Are you sad?', '너 슬프니?');
     await say('Kaya', "Yes, I am. I can't play.", '응, 나는 슬퍼. 나는 연주할 수 없어.', { listen: true });
     await ask('', 'Kaya의 기분은 어떤가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["I'm sad.", "I'm happy.", "I'm hungry.", "I'm angry."], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', '"I can\'t play."에서 Kaya가 할 수 없는 것은 무엇인가요?', '뜻을 떠올려 골라요.', ['연주하는 것', '춤추는 것', '먹는 것', '자는 것'], { sayIt: false, hint: 'play = 연주하다' });
     await say('', '', '티가 카야의 기타 줄을 고쳐 주었어요. 🎸', {});
     await say('Suho', 'Great! Are you happy?', '굉장해! 너 행복하니?');
     await say('Kaya', "Yes, I am. I'm great, thanks.", '응, 나는 행복해. 좋아, 고마워.', { listen: true });
@@ -2488,6 +2491,8 @@ function stage2() {
     await say('Ben', "No, I'm not. Thank you.", '아니, 괜찮지 않아. 고마워.', { listen: true });
     await ask('', 'Ben은 괜찮은가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["No, I'm not.", 'Yes, I am.', "I'm happy.", "I'm hungry."], { sayIt: false, hint: '🔊 다시 듣기' });
     await say('Gina', "Don't worry. Let's go to the nurse.", '걱정하지 마. 보건실에 가자.');
+    await ask('', 'Gina는 Ben에게 어디에 가자고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['보건실', '교실', '운동장', '식당'], { sayIt: false, hint: "Let's go to the nurse." });
+    await ask('나', 'Ben이 "No, I\'m not."이라고 했어요. 이 말은 무슨 뜻일까요?', '알맞은 뜻을 골라요.', ['아니, 괜찮지 않아.', '응, 괜찮아.', '나는 행복해.', '고마워.'], { sayIt: false });
     closeDlg(); toast('🩹 Gina가 Ben을 도와줘요!', 1800);
     s2living();
   };
@@ -2501,6 +2506,8 @@ function s2living() {
     await ask('', 'Mom은 배고픈가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Yes, I am.', "No, I'm not.", "I'm angry.", "I'm sad."], { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('나', 'Mom이 "Yes, I am."이라고 했어요. 이 말은 무슨 뜻일까요?', '알맞은 뜻을 골라요.', ['응, 맞아요.', '아니요.', '안녕하세요.', '잘 자요.'], { sayIt: false });
     await say('Jun', "Here's a sandwich.", '여기 샌드위치예요.');
+    await ask('', 'Jun은 배고픈 Mom에게 무엇을 주었나요?', '잘 듣고 골라요.', ['샌드위치', '물', '바나나', '얼음 팩'], { sayIt: false, hint: "Here's a sandwich." });
+    await ask('나', 'Mom이 "Yes, I am."이라고 했어요. Mom은 어떤 기분일까요?', '알맞은 말을 고르세요.', ["I'm hungry.", "I'm angry.", "I'm sad.", "I'm happy."], { me: true });
     await say('', '', '🛋 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2525,6 +2532,7 @@ function s3dan() {
     await say('Dan', 'Are you thirsty?', '너 목마르니?');
     await say('Bruno', "Yes, I am. I'm thirsty. Thank you.", '응, 목말라. 나는 갈증이 나. 고마워.', { listen: true });
     await ask('', 'Bruno의 상태는 어떤가요?', '잘 듣고 골라요.', ["I'm thirsty.", "I'm tired.", "I'm hungry.", "I'm angry."], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Dan은 Bruno에게 무엇을 물었나요?', '잘 듣고 골라요.', ['Are you thirsty?', 'Are you tired?', 'Are you happy?', 'Are you sad?'], { sayIt: true, hint: 'thirsty = 목마른' });
     await say('', '', '브루노가 목말라요! 물통에서 물을 가져다 주세요.', { btn: '가져올게요!' });
     closeDlg(); s3water();
   };
@@ -2550,6 +2558,7 @@ function s3hana2() {
     await say('Dan', "No, I'm not. I'm hungry.", '아니, 피곤하지 않아. 나는 배고파.', { listen: true });
     await ask('', 'Dan은 피곤한가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["No, I'm not.", 'Yes, I am.', "I'm angry.", "I'm sad."], { sayIt: false, hint: '🔊 다시 듣기' });
     await say('Hana', "I'm hungry, too. Here you are.", '나도 배고파. 여기 있어.');
+    await ask('나', 'Hana가 "Are you tired?"라고 물었어요. Dan이 되어 "아니, 피곤하지 않아."라고 대답해요.', '알맞은 대답을 고르세요.', ["No, I'm not.", 'Yes, I am.', 'Nice to meet you.', 'Good night.'], { me: true });
     await say('', '', '바나나 가게에서 바나나를 가져다 댄에게 줘요.', { btn: '가져올게요!' });
     closeDlg(); s3banana();
   };
@@ -2574,6 +2583,7 @@ function s3song() {
     await say('Kaya', 'Are you happy?', '너 행복하니?');
     await say('Bruno', "Yes, I am. I'm happy.", '응, 행복해. 나는 행복해.', { listen: true });
     await say('Hana', 'Great!', '대단해!');
+    await ask('', 'Bruno는 어떤 기분인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["I'm happy.", "I'm sad.", "I'm tired.", "I'm angry."], { sayIt: false, hint: '🔊 다시 듣기' });
     await say('Kaya', "Let's sing the song. I'm Happy!", '노래를 불러요. I\'m Happy!');
     const P = ["I'm tired.", "I'm sad.", "I'm thirsty.", "I'm happy."];
     await ask('Kaya', 'Are you tired? Yes, I am.', '🎵 노래 ① 알맞은 노랫말을 골라요 (듣고 고르기)', others("I'm tired.", P), { speakQ: true, listen: true, sayIt: true });
@@ -2594,6 +2604,7 @@ function stage5() {
     await say('Nami', 'Are you happy?', '너 행복하니? (말풍선)');
     await say('Nami', "Yes, I am. I'm happy.", '응, 나는 행복해. (말풍선)');
     await say('Nami', "No, I'm not. I'm sad.", '아니, 나는 슬퍼. (말풍선)');
+    await ask('', 'Nami의 첫 질문은 무엇인가요?', 'Read and Write A · 말풍선 읽기', ['Are you happy?', 'Are you sad?', 'Are you okay?', 'How are you?'], { sayIt: true });
     await ask('', '"응, 나는 행복해."를 영어로 읽으면?', 'Read and Write A · 말풍선 읽기', ["Yes, I am. I'm happy.", "No, I'm not. I'm sad.", "I'm hungry.", "I'm angry."], { sayIt: true });
     await ask('', '"아니, 나는 슬퍼."를 영어로 읽으면?', 'Read and Write A · 말풍선 읽기', ["No, I'm not. I'm sad.", "Yes, I am. I'm happy.", "I'm angry.", "I'm hungry."], { sayIt: true });
     for (const [e, w] of shuffle([['😄', 'happy'], ['😢', 'sad'], ['😋', 'hungry'], ['😠', 'angry']]).slice(0, 3)) await ask('', `${e} 이 얼굴에 알맞은 낱말은?`, '카드판의 낱말을 떠올려 골라요.', others(w, ['happy', 'sad', 'hungry', 'angry']), { sayIt: true, hint: e + ' 표정을 보세요' });
@@ -2606,8 +2617,8 @@ function s5code() {
   NPC.coach.talk = async () => {
     mark('coach', false); NPC.coach.talk = null;
     await say('Mr. Kim', 'Read and Write B. ★ = a, ▲ = y, ◆ = g, ■ = n, ♥ = h', '암호표를 보고 낱말을 알아맞혀요. ★=a ▲=y ◆=g ■=n ♥=h');
-    const Q = [['s★d', 'sad', '😢'], ['♥★pp▲', 'happy', '😄'], ['♥u■◆r▲', 'hungry', '😋'], ['★■◆r▲', 'angry', '😠']];
-    for (const [c, w, e] of Q) await ask('', `암호 ${c} 를 풀어 보세요. ${e}`, "I'm ______.", others(w, ['sad', 'happy', 'hungry', 'angry']), { sayIt: true, hint: c.replace(/[★▲◆■♥]/g, (m) => '★a▲y◆g■n♥h'.charAt('★a▲y◆g■n♥h'.indexOf(m) + 1)) });
+    const Q = [['s★d', 'sad', '😢'], ['♥★pp▲', 'happy', '😄'], ['♥u■◆r▲', 'hungry', '😋'], ['★■◆r▲', 'angry', '😠'], ['t♥irst▲', 'thirsty', '🥤'], ['ok★▲', 'okay', '👍']];
+    for (const [c, w, e] of Q) await ask('', `암호 ${c} 를 풀어 보세요. ${e}`, "I'm ______.", others(w, ['sad', 'happy', 'hungry', 'angry', 'thirsty', 'okay']), { sayIt: true, hint: c.replace(/[★▲◆■♥]/g, (m) => '★a▲y◆g■n♥h'.charAt('★a▲y◆g■n♥h'.indexOf(m) + 1)) });
     await say('Mr. Kim', "I'm happy. I'm sad. I'm hungry. I'm angry.", '이제 마음을 나타내는 말을 모두 읽을 수 있어요! ⭐');
     nextStage();
   };
@@ -2622,8 +2633,9 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Make your own emoticons.", '발표 시간이에요! 나만의 이모티콘을 만들어 봐요.');
     await readLines([['Ruby', "I'm happy.", '😄 나는 행복해요.'], ['Ruby', "I'm hungry.", '😋 나는 배고파요.'], ['Ruby', "I'm sad.", '😢 나는 슬퍼요.'], ['Ruby', "I'm angry.", '😠 나는 화가 나요.']]);
     await ask('', '😋 이 이모티콘에 알맞은 말은?', 'Ruby의 말을 떠올려 골라요.', ["I'm hungry.", "I'm happy.", "I'm sad.", "I'm angry."], { sayIt: true });
+    await ask('', '😢 이 이모티콘에 알맞은 말은?', 'Ruby의 말을 떠올려 골라요.', ["I'm sad.", "I'm happy.", "I'm hungry.", "I'm angry."], { sayIt: true });
     await say('Ruby', "Let's play Fun Time! Pick a candy and ask.", '사탕놀이를 해요! 사탕을 골라 물어봐요.');
-    for (const [e, w] of shuffle([['😄', 'happy'], ['😢', 'sad'], ['😠', 'angry'], ['😋', 'hungry']]).slice(0, 2)) await ask('나', `🍬 사탕: ${e} ${w}`, '사탕의 낱말로 질문해 볼까요?', others(`Are you ${w}?`, MOODQ), { me: true });
+    for (const [e, w] of shuffle([['😄', 'happy'], ['😢', 'sad'], ['😠', 'angry'], ['😋', 'hungry']]).slice(0, 3)) await ask('나', `🍬 사탕: ${e} ${w}`, '사탕의 낱말로 질문해 볼까요?', others(`Are you ${w}?`, MOODQ), { me: true });
     await say('Ruby', 'Now, make your emoticons!', '이제 나만의 이모티콘을 만들어요!', { btn: '이모티콘 만들기 😄' });
     closeDlg(); openWriter();
   };
@@ -2638,6 +2650,7 @@ NPC.bonus.talk = async () => {
 };
 
 // ---- 4. 문장 블록 (공통) ----
+if (!L.sentences.some(s => s.en === 'Are you hungry?')) L.sentences.push({ en: 'Are you hungry?', ko: '너 배고프니?' }, { en: "I'm happy.", ko: '나는 행복해.' });
 function stage4() {
   const gd = NPC[GUIDE.id]; placeNPC(GUIDE.id, GUIDE.x, GUIDE.z, GUIDE.face);
   setObj(`🧱 ${GUIDE.where}의 <b>${GUIDE.name}</b>에게 가요`, npcAt(GUIDE.id)); mark(GUIDE.id);

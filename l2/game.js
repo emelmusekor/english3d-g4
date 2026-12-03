@@ -2440,6 +2440,7 @@ function stage1() {
     await say('Mom', 'Namaste.', '나마스떼.');
     await ask('', '나비가 엄마에게 카야를 소개할 때 한 말은 무엇인가요?', '잘 듣고 골라요.', ['This is my friend, Kaya.', "I'm fine, thanks.", 'Nice to meet you.', 'This is my teacher.'], { sayIt: true, hint: 'this is = 이쪽은(이분은)' });
     await ask('나', '나도 Navi처럼 소개해요. 엄마에게 수호를 소개해 볼까요?', '알맞은 말을 고르세요.', ['This is my friend, Suho.', 'This is my teacher, Suho.', "I'm fine, thanks.", 'Good night.'], { me: true });
+    await ask('', '"Namaste."는 나비 엄마의 어떤 말인가요?', '뜻을 골라요.', ['인사말', '노래', '이름', '숫자'], { sayIt: false });
     await say('', '', '앗, 꽃밭에 사진이 떨어져 있어요! 주워서 나비 엄마께 보여 드려요.', { btn: '가져올게요!' });
     closeDlg(); s1photo();
   };
@@ -2454,8 +2455,10 @@ function s1photo() {
       mark('mom', false); NPC.mom.talk = null; held = null; refreshHUD(); good();
       placeNPC('ti', HOUSE.x - 9.6, HOUSE.z - 3.8, -Math.PI / 2);
       await say('Mom', "Oh! What's this?", '아! 이것은 무엇이니?');
+      await ask('', '엄마는 사진을 보고 무엇이라고 물었나요?', '들은 말을 떠올려 골라요.', ["What's this?", 'Who is he?', 'How are you?', 'Where is it?'], { sayIt: true });
       await say('Kaya', 'This is my friend, Ti.', '이쪽은 제 친구 티예요.', { listen: true });
       await say('Ti', 'Hello!', '안녕하세요!', { listen: true });
+      await ask('', 'Kaya는 사진 속 Ti를 어떻게 소개했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['This is my friend, Ti.', 'This is my teacher, Ti.', 'This is my grandma.', "I'm fine, thanks."], { sayIt: false, hint: '🔊 다시 듣기' });
       flash(); beep('star'); toast('🎉 티가 사진 속에서 인사해요!', 2200);
       closeDlg(); s1ti();
     };
@@ -2484,6 +2487,8 @@ function stage2() {
     await ask('', 'Suji는 아빠에게 Mr. Smith를 누구라고 소개했나요?', '잘 듣고 골라요.', ['teacher', 'friend', 'grandpa', 'dad'], { sayIt: false, hint: 'this is my ______, Mr. Smith.' });
     await say('Mr. Smith', 'Nice to meet you.', '만나서 반가워요.', { listen: true });
     await ask('나', 'Dad가 되어 대답해요. Mr. Smith가 "Nice to meet you."라고 했어요.', '알맞은 대답을 고르세요.', ['Nice to meet you, too.', 'Good night.', 'Thank you.', "I'm fine."], { me: true });
+    await ask('', '"dad"는 무슨 뜻일까요?', '뜻을 골라요.', ['아빠', '엄마', '할아버지', '선생님'], { sayIt: true });
+    await ask('', 'Mr. Smith는 어떤 분인가요?', '잘 듣고 골라요.', ['Suji의 선생님', 'Suji의 친구', 'Suji의 할머니', 'Suji의 엄마'], { sayIt: false, hint: 'This is my teacher, Mr. Smith.' });
     closeDlg(); toast('🙌 악수!', 1800);
     s2play();
   };
@@ -2493,10 +2498,13 @@ function s2play() {
   NPC.jun.talk = async () => {
     mark('jun', false); NPC.jun.talk = null;
     await say('Jun', 'Who is she?', '그녀는 누구니?');
+    await ask('', 'Jun은 무엇이라고 물었나요?', '들은 말을 떠올려 골라요.', ['Who is she?', 'Who is he?', 'How are you?', 'Nice to meet you.'], { sayIt: true });
     await say('Jenny', 'She is my friend, Mia. Jun, this is my friend, Mia. Mia, this is my friend, Jun.', '그녀는 내 친구 미아야. 준, 이쪽은 내 친구 미아야. 미아, 이쪽은 내 친구 준이야.', { listen: true });
     await ask('', 'Jenny는 Mia를 누구라고 소개했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['She is my friend, Mia.', 'She is my teacher, Mia.', 'She is my mom.', 'He is my friend, Mia.'], { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('나', 'Jenny가 Mia에게 Jun을 소개했어요. Mia가 되어 인사해요.', '알맞은 인사를 고르세요.', ['Nice to meet you.', 'Good night.', 'Goodbye.', 'Thank you.'], { me: true });
     await say('Jun', 'Nice to meet you, too.', '나도 만나서 반가워.', { listen: true });
+    await ask('', '"She"는 누구를 가리키나요?', '뜻을 골라요.', ['여자 한 사람 (그녀)', '남자 한 사람 (그)', '선생님', '아빠'], { sayIt: false, hint: 'She is my friend, Mia.' });
+    await ask('나', 'Jun이 Mia에게 "Nice to meet you, too."라고 했어요. 이 말은 무슨 뜻일까요?', '알맞은 뜻을 고르세요.', ['나도 만나서 반가워.', '고마워.', '잘 자.', '안녕히 가.'], { sayIt: false });
     await say('', '', '🛝 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2513,6 +2521,7 @@ function stage3() {
     await say('Grandma', 'Nice to meet you, too.', '나도 만나게 되어서 반갑구나.', { listen: true });
     await ask('', 'Hana가 할머니께 한 인사말은 무엇인가요?', '잘 듣고 골라요.', ['Nice to meet you.', 'Nice to meet you, too.', 'Thank you.', 'Good night.'], { sayIt: true, hint: '처음 만났을 때 하는 말' });
     await ask('나', '할머니가 "Nice to meet you, too."라고 했어요. 이 말은 언제 쓸까요?', '알맞은 뜻을 고르세요.', ['나도 만나서 반가워요.', '고마워요.', '잘 자요.', '안녕히 가세요.'], { sayIt: false });
+    await ask('', '"grandma"는 무슨 뜻일까요?', '뜻을 골라요.', ['할머니', '할아버지', '엄마', '친구'], { sayIt: true });
     await say('Dan', 'Grandpa?', '할아버지?');
     await say('', '', '벤치의 할아버지 모자가 바람에 날아갔어요! 공원에서 모자를 찾아 드려요.', { btn: '찾아볼게요!' });
     closeDlg(); s3hat();
@@ -2528,10 +2537,12 @@ function s3hat() {
     NPC.grandpa.talk = async () => {
       mark('grandpa', false); NPC.grandpa.talk = null; held = null; refreshHUD(); good();
       await say('Grandpa', "Thank you. You're kind.", '고마워요. 친절하시군요.', { listen: true });
+      await ask('', 'Grandpa는 모자를 받고 무엇이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["Thank you. You're kind.", 'Good night.', "I'm fine, thanks.", 'Goodbye.'], { sayIt: false, hint: '🔊 다시 듣기' });
       placeNPC('caine', PBENCH.x - 2.2, PBENCH.z + 1.6, 0);
       await say('Dan', 'Grandpa! This is my grandpa. This is my teacher, Mr. Caine.', '할아버지! 이분은 저희 할아버지세요. 이분은 저희 선생님이신 케인 선생님이세요.');
       await say('Grandpa', 'Nice to meet you.', '만나 뵙게 되어 반갑습니다.', { listen: true });
       await say('Mr. Caine', 'Nice to meet you, too.', '저도 만나 뵙게 되어 반갑습니다.', { listen: true });
+      await ask('', 'Dan은 Caine 선생님을 할아버지께 어떻게 소개했나요?', '잘 듣고 골라요.', ['This is my teacher, Mr. Caine.', 'This is my friend, Mr. Caine.', 'This is my grandpa.', 'This is my grandma.'], { sayIt: true, hint: '🔊 다시 듣기' });
       closeDlg(); s3song();
     };
   }, { y: 0.7, r: 1.5, spin: 1.5 });
@@ -2560,8 +2571,9 @@ function stage5() {
     await say('Ben', 'Nice to meet you, too.', '저도 만나서 반갑습니다. (말풍선)');
     await ask('', '화면 속 할아버지를 소개하는 말은 무엇인가요?', 'Read and Write A · 말풍선 읽기', ['This is my grandpa.', 'This is my grandma.', 'This is my teacher.', 'This is my friend.'], { sayIt: false, hint: '화면의 👴 할아버지' });
     await ask('', '"Nice to meet you."에 대한 대답을 골라요.', 'Read and Write A · 말풍선 읽기', ['Nice to meet you, too.', 'Good night.', 'Thank you.', "I'm fine."], { sayIt: true });
+    await ask('', 'Ben은 할아버지께 어떻게 대답했나요?', 'Read and Write A · 말풍선 읽기', ['Nice to meet you, too.', 'This is my grandpa.', 'Good night.', 'Thank you.'], { sayIt: true, hint: '할아버지가 먼저 "Nice to meet you."라고 했어요' });
     await say('Ben', "Now, let's check the spelling!", '이제 낱말 철자를 확인해 봐요!', { btn: '좋아요!' });
-    const W = [['👴 할아버지', 'grandpa', ['grandspa', 'grandpaa', 'grandpar']], ['🧑‍🏫 선생님', 'teacher', ['tieacher', 'teachar', 'teacherr']], ['🧑‍🤝‍🧑 친구', 'friend', ['frixend', 'frend', 'friendd']], ['👵 할머니', 'grandma', ['grandmar', 'grandmma', 'grandama']]];
+    const W = [['👴 할아버지', 'grandpa', ['grandspa', 'grandpaa', 'grandpar']], ['🧑‍🏫 선생님', 'teacher', ['tieacher', 'teachar', 'teacherr']], ['🧑‍🤝‍🧑 친구', 'friend', ['frixend', 'frend', 'friendd']], ['👵 할머니', 'grandma', ['grandmar', 'grandmma', 'grandama']], ['👨 아빠', 'dad', ['dadd', 'daad', 'dod']], ['👩 엄마', 'mom', ['momm', 'mon', 'maom']]];
     for (const [pic, w, bad] of W) await ask('', '그림에 알맞은 낱말은 무엇인가요?', 'Read and Write B · ' + pic, others(w, [w, ...bad]), { sayIt: true, hint: '필요 없는 글자를 찾아 보세요' });
     await ask('나', '문장을 완성해요. This is my ______. (🧑‍🏫)', 'Read and Write B · 따라 쓰기', ['teacher', 'grandpa', 'friend', 'grandma'], { me: false, sayIt: true, hint: '🧑‍🏫 = teacher' });
     await say('Ben', 'This is my teacher.', '이제 소개하는 문장을 읽을 수 있어요! ⭐');
@@ -2577,8 +2589,9 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Let's make an introduction train.", '발표 시간이에요! 소개 열차를 만들어 봐요.');
     await readLines([['Ruby', 'This is Hana.', '이쪽은 하나예요.'], ['Ruby', 'This is Suho.', '이쪽은 수호예요.'], ['Ruby', 'This is Dan.', '이쪽은 댄이에요.']]);
     await ask('', 'Ruby는 모둠 친구들을 소개할 때 어떻게 말했나요?', 'Ruby의 말을 떠올려 골라요.', ['This is Hana.', 'Good night.', "I'm fine.", 'See you.'], { sayIt: true });
+    await ask('', 'Ruby가 소개한 친구 중 한 명은 누구인가요?', 'Ruby의 말을 떠올려 골라요.', ['Dan', 'Mia', 'Ti', 'Ben'], { sayIt: false });
     await say('Ruby', "Let's play Fun Time! Make a sentence with the word.", '카드놀이를 해요! 낱말로 문장을 만들어요.');
-    for (const [e, w] of shuffle([['🧑‍🏫', 'teacher'], ['🧑‍🤝‍🧑', 'friend'], ['👴', 'grandpa'], ['👵', 'grandma']]).slice(0, 2)) await ask('나', `🃏 카드: ${e} ${w}`, '카드에 맞는 문장을 골라요.', [`This is my ${w}.`, `This my is ${w}.`, `My this ${w} is.`, `Is this ${w} my.`], { me: true });
+    for (const [e, w] of shuffle([['🧑‍🏫', 'teacher'], ['🧑‍🤝‍🧑', 'friend'], ['👴', 'grandpa'], ['👵', 'grandma']]).slice(0, 3)) await ask('나', `🃏 카드: ${e} ${w}`, '카드에 맞는 문장을 골라요.', [`This is my ${w}.`, `This my is ${w}.`, `My this ${w} is.`, `Is this ${w} my.`], { me: true });
     await say('Ruby', 'Now, make your own train!', '이제 나만의 소개 열차를 만들어요!', { btn: '열차 만들기 🚂' });
     closeDlg(); openWriter();
   };
@@ -2593,6 +2606,7 @@ NPC.bonus.talk = async () => {
 };
 
 // ---- 4. 문장 블록 (공통) ----
+if (!L.sentences.some(s => s.en === "He's my teacher.")) L.sentences.push({ en: 'This is my grandma.', ko: '이분은 우리 할머니세요.' }, { en: "He's my teacher.", ko: '그는 우리 선생님이야.' });
 function stage4() {
   const gd = NPC[GUIDE.id]; placeNPC(GUIDE.id, GUIDE.x, GUIDE.z, GUIDE.face);
   setObj(`🧱 ${GUIDE.where}의 <b>${GUIDE.name}</b>에게 가요`, npcAt(GUIDE.id)); mark(GUIDE.id);

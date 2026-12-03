@@ -2393,8 +2393,11 @@ function stage1() {
     await say('Hana', "Oh, good. Let's play soccer.", '아, 좋아. 축구를 하자.', { listen: true });
     await say('Bruno', 'Sounds good.', '좋아.', { listen: true });
     await ask('', '함께 놀자고 제안하는 말은 무엇인가요?', '잘 듣고 골라요.', ["Let's play soccer.", 'Where is my ball?', 'Is this your bag?', 'Are you okay?'], { sayIt: true, hint: "Let's ___. = ~하자." });
+    await ask('', 'Hana는 자전거를 탈 수 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["No, she can't. (못 타요)", 'Yes, she can. (탈 수 있어요)', '잘 모르겠어요', '말하지 않았어요'], { sayIt: false, hint: "Sorry, I can't. I can't ride a bike." });
+    await ask('', 'Bruno는 어떤 운동을 할 수 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['soccer (축구)', 'tennis (테니스)', 'baseball (야구)', 'basketball (농구)'], { sayIt: false, hint: 'I can play soccer.' });
     await ask('나', '제안이 마음에 들 때는 어떻게 말할까요?', '알맞은 대답을 고르세요.', [YES, NO1, 'Good night.', "I'm okay."], { me: true });
     await ask('나', '제안을 할 수 없을 때는 어떻게 말할까요?', '알맞은 대답을 고르세요.', [NO1, YES, 'Nice to meet you.', 'Thank you.'], { me: true });
+    await ask('', 'Hana가 하자고 한 운동은 무엇인가요?', '잘 듣고 골라요.', ["Let's play soccer.", "Let's play tennis.", "Let's play badminton.", "Let's ride a bike."], { sayIt: true });
     await say('Kaya', "Sorry, I can't.", '미안해, 나는 할 수 없어. (Kaya가 축구를 거절했어요.)', { listen: true });
     await say('Ti', 'Umm... Aha! I have a ball!', '음... 아하! 축구공을 찾아 오세요. 공이 필요해요!', { btn: '찾아볼게요!' });
     closeDlg(); s1ball();
@@ -2429,6 +2432,7 @@ function stage2() {
     await say('Yuna', 'Sure.', '좋아.', { listen: true });
     await say('Tom', 'Great!', '대단해!', { listen: true });
     await ask('', 'Yuna는 Tom의 제안을 받아들였나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['Sure.', NO1, 'Good night.', 'Thank you.'], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', '"Sure."는 무슨 뜻일까요?', '뜻을 골라요.', ['좋아.', '미안해.', '안녕.', '고마워.'], { sayIt: true, hint: 'Sounds good!과 비슷해요' });
     await ask('나', 'Tom이 되어 Yuna에게 제안해요.', '알맞은 말을 고르세요.', ["Let's play basketball.", "Let's play tennis.", "Let's ride a bike.", "Let's play soccer."], { me: true });
     closeDlg(); toast('🏀 같이 농구를 해요!', 1800); s2tennis();
   };
@@ -2441,6 +2445,7 @@ function s2tennis() {
     await say('Min', "Sorry, I can't.", '미안해, 나는 칠 수 없어.', { listen: true });
     await say('Sora', 'Oh, no.', '아, 이런.', { listen: true });
     await ask('', 'Min은 Sora의 제안을 받아들였나요?', '잘 듣고 골라요. (🔊 다시 듣기)', [NO1, 'Sure.', YES, 'Great!'], { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Sora는 어떤 운동을 하자고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["Let's play tennis.", "Let's play basketball.", "Let's play soccer.", "Let's ride a bike."], { sayIt: true, hint: '🔊 다시 듣기' });
     await ask('나', 'Min이 되어 거절해요.', '알맞은 말을 고르세요.', [NO1, YES, 'Sure.', 'Thank you.'], { me: true });
     await say('', '', '🎾 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
@@ -2458,6 +2463,8 @@ function stage3() {
     await say('Suji', 'Sounds good.', '좋아.', { listen: true });
     await say('Suho', "Hi, Ruby. Let's play badminton.", '안녕, 루비. 배드민턴을 치자.', { listen: true });
     await say('Ruby', "Sorry, I can't. I'm tired.", '미안해, 나는 칠 수 없어. 나는 피곤해.', { listen: true });
+    await ask('', 'Suho는 날씨가 어떻다고 했나요?', '잘 듣고 골라요.', ["It's sunny.", "It's rainy.", "It's windy.", "It's snowy."], { sayIt: true, hint: 'sunny = 맑은' });
+    await ask('', 'Suho는 Suji에게 어떤 운동을 하자고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["Let's play badminton.", "Let's play soccer.", "Let's play tennis.", "Let's play baseball."], { sayIt: true, hint: '🔊 다시 듣기' });
     await ask('', 'Dad가 거절한 이유는 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["I'm busy.", "I'm tired.", "I'm happy.", "I'm okay."], { sayIt: true, hint: '🔊 다시 듣기' });
     await ask('', 'Ruby가 거절한 이유는 무엇인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', ["I'm tired.", "I'm busy.", "I'm happy.", "I'm okay."], { sayIt: true, hint: '🔊 다시 듣기' });
     await say('Suji', "Bori! Come here! What's this?", '보리야! 이리로 와! 이것은 무엇이지? 잔디밭에서 공을 찾아 주세요!', { listen: true, btn: '찾아볼게요!' });
@@ -2476,6 +2483,7 @@ function s3ball() {
       await say('Dan', "It's my ball.", '그것은 내 공이야.', { listen: true });
       await say('Dan', 'Hi, Suho. Can you play baseball?', '안녕, 수호야. 너는 야구를 할 수 있니?', { listen: true });
       await say('Suho', 'Yes, I can. I can play baseball.', '응, 할 수 있어. 나는 야구를 할 수 있어.', { listen: true });
+      await ask('', 'Suho는 어떤 운동을 할 수 있나요?', '잘 듣고 골라요. (🔊 다시 듣기)', ['baseball (야구)', 'soccer (축구)', 'tennis (테니스)', 'badminton (배드민턴)'], { sayIt: false, hint: 'I can play baseball.' });
       await say('Dan', "Great! Let's go!", '훌륭해! 가자!', { listen: true });
       closeDlg(); s3song();
     };
@@ -2504,8 +2512,9 @@ function stage5() {
     await say('Coach Kim', "Let's play soccer.", '축구를 하자. (말풍선)', { listen: true });
     await say('Jina', 'Sounds good!', '좋아! (말풍선)', { listen: true });
     await ask('', 'Jina는 어떻게 대답했나요?', 'Read and Write A · 말풍선 읽기', [YES, NO1, 'Good night.', 'Thank you.'], { sayIt: true });
+    await ask('', 'Coach Kim은 게시판에서 무엇을 하자고 했나요?', 'Read and Write A · 말풍선 읽기', ["Let's play soccer.", "Let's play tennis.", "Let's play baseball.", "Let's ride a bike."], { sayIt: true });
     const P = [['⚽', 'play soccer', '축구하다'], ['🏀', 'play basketball', '농구하다'], ['⚾', 'play baseball', '야구하다'], ['🏸', 'play badminton', '배드민턴 치다'], ['🚲', 'ride a bike', '자전거를 타다']];
-    for (const [e, w, k] of shuffle(P).slice(0, 3)) await ask('', `${e} 게시판 어구는? (${k})`, 'Read and Write A · 어구 읽기', others(w, P.map(p => p[1])), { sayIt: true });
+    for (const [e, w, k] of shuffle(P).slice(0, 4)) await ask('', `${e} 게시판 어구는? (${k})`, 'Read and Write A · 어구 읽기', others(w, P.map(p => p[1])), { sayIt: true });
     await say('Coach Kim', "Now, let's find the sounds!", '이제 소리 게시판에서 글자를 찾아봐요!', { btn: '가 볼게요!' });
     closeDlg(); s5sound();
   };
@@ -2516,6 +2525,7 @@ function s5sound() {
     mark('jina', false); NPC.jina.talk = null;
     await say('Jina', 'Read and Write B. Choose the first letter!', 's 와 z 중에서 알맞은 글자를 골라 낱말을 완성해요.');
     for (const [h, w, k] of shuffle([['_ock', 's', 'sock'], ['_oo', 'z', 'zoo'], ['qui_', 'z', 'quiz'], ['_ea', 's', 'sea']])) await ask('', `✏️ ${h} 에 알맞은 글자는? (s / z 소리)`, 'Sounds · 글자 쓰기', others(w, ['s', 'z']), { sayIt: false, hint: k });
+    await ask('나', '😴 피곤해서 거절하는 문장을 완성해요.', 'Read and Write B · 문장 완성', ["Sorry, I can't. I'm tired.", "I'm tired sorry can't.", "Can't I'm sorry tired.", "Sorry I'm can't tired."], { me: true });
     await ask('나', '🙏 거절하는 문장을 완성해요.', 'Read and Write B · 문장 완성', ["Sorry, I can't.", "I can't sorry.", "Can't sorry I.", "Sorry can't I."], { me: true });
     await say('Jina', "Let's play badminton!", '이제 제안하는 말을 읽고 쓸 수 있어요! ⭐');
     nextStage();
@@ -2531,8 +2541,9 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Make a club poster.", '발표 시간이에요! 운동 동아리 포스터를 만들어요.');
     await readLines([['Ruby', "Let's play soccer!", '축구를 하자!'], ['Ruby', "Let's play badminton!", '배드민턴을 치자!']]);
     await ask('', '포스터에서 제안하는 말은 무엇인가요?', '포스터를 떠올려 골라요.', ["Let's play soccer!", 'Where is my cap?', 'Is this your bag?', 'Are you okay?'], { sayIt: true });
+    await ask('', 'Ruby가 포스터에서 처음 한 말은 무엇인가요?', '포스터를 떠올려 골라요.', ["Let's play soccer!", "Let's play badminton!", "Let's play baseball!", "Let's ride a bike!"], { sayIt: true });
     await say('Ruby', "Let's play Fun Time! Pass the message.", '줄줄이 릴레이 놀이를 해요!');
-    for (const s of shuffle(['soccer', 'basketball', 'baseball', 'badminton']).slice(0, 2)) await ask('나', `${({ soccer: '⚽', basketball: '🏀', baseball: '⚾', badminton: '🏸' })[s]} ${s}`, '그림의 운동을 하자고 제안해요.', others(lets(s), SPORTS.map(lets)), { me: true });
+    for (const s of shuffle(['soccer', 'basketball', 'baseball', 'badminton']).slice(0, 3)) await ask('나', `${({ soccer: '⚽', basketball: '🏀', baseball: '⚾', badminton: '🏸' })[s]} ${s}`, '그림의 운동을 하자고 제안해요.', others(lets(s), SPORTS.map(lets)), { me: true });
     await say('Ruby', 'Now, make your poster!', '이제 나의 동아리 포스터를 만들어요!', { btn: '포스터 카드 만들기 🌟' });
     closeDlg(); openWriter();
   };
@@ -2547,6 +2558,7 @@ NPC.bonus.talk = async () => {
 };
 
 // ---- 4. 문장 블록 (공통) ----
+if (!L.sentences.some(s => s.en === 'I can play soccer.')) L.sentences.push({ en: 'I can play soccer.', ko: '나는 축구를 할 수 있어.' }, { en: "Sorry, I can't. I'm tired.", ko: '미안해, 나는 할 수 없어. 나는 피곤해.' });
 function stage4() {
   const gd = NPC[GUIDE.id]; placeNPC(GUIDE.id, GUIDE.x, GUIDE.z, GUIDE.face);
   setObj(`🧱 ${GUIDE.where}의 <b>${GUIDE.name}</b>에게 가요`, npcAt(GUIDE.id)); mark(GUIDE.id);

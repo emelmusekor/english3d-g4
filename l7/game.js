@@ -2463,6 +2463,7 @@ function stage1() {
     await say('Kaya', "Huh, it's Tuesday. Sorry.", '어, 화요일이네. 미안해.', { listen: true });
     await ask('', '수호가 카야에게 요일을 물어볼 때 한 말은 무엇인가요?', '알맞은 질문을 고르세요.', DQ, { sayIt: true, hint: 'day = 요일' });
     await ask('', '푯말을 봐요. 수호와 카야는 무슨 요일에 모종을 심었나요?', '알맞은 대답을 고르세요.', others(itsDay('Tuesday'), ['Monday', 'Tuesday', 'Friday', 'Sunday'].map(itsDay)), { sayIt: true, hint: '텃밭의 나무 푯말을 봐요' });
+    await ask('', '카야는 무엇을 좋아한다고 했나요?', '이야기를 떠올려 골라요.', others('I like oranges.', ['I like oranges.', 'I like apples.', 'I like bananas.', 'I like grapes.']), { sayIt: true });
     await say('', '', '며칠 뒤, 토마토가 빨갛게 익었어요! 텃밭에서 토마토를 모두 따 주세요.', { btn: '따러 갈게요!' });
     closeDlg(); s1pick();
   };
@@ -2487,6 +2488,7 @@ function s1pick() {
         await say('Suho', 'One, two, three ... six. Six tomatoes.', '하나, 둘, 셋... 여섯. 토마토가 여섯 개야.', { listen: true });
         await say('Kaya', 'Thank you, Ti.', '고마워, 티.');
         await ask('', '토마토는 모두 몇 개였나요?', '이야기를 떠올려 골라요.', others('Six tomatoes.', ['Six tomatoes.', 'Four tomatoes.', 'Five tomatoes.', 'Seven tomatoes.']), { sayIt: true });
+        await ask('', 'Thursday는 무슨 요일인가요?', '낱말의 뜻을 골라요.', ['목요일', '화요일', '수요일', '금요일'], { sayIt: false });
         await say('', '', '🍅 Look and Think 완료! 요일은 "What day is it today?"로 물어요.', { btn: '다음 미션 ▶' });
         nextStage();
       };
@@ -2503,6 +2505,7 @@ function stage2() {
     await say('Mina', "It's Wednesday.", '수요일이야.', { listen: true });
     await ask('', 'Joon은 무엇을 물었나요?', '잘 듣고 골라요. (🔊 다시 듣기)', DQ, { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('', 'Mina는 오늘이 무슨 요일이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(itsDay('Wednesday'), ['Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(itsDay)), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'Wednesday는 무슨 요일인가요?', '낱말의 뜻을 골라요.', ['수요일', '화요일', '목요일', '토요일'], { sayIt: true });
     closeDlg(); toast('🙌 맛있는 급식이에요!', 1800);
     s2home();
   };
@@ -2515,6 +2518,8 @@ function s2home() {
     await ask('나', 'Tom이 되어 엄마에게 요일을 물어봐요.', '알맞은 질문을 고르세요.', DQ, { me: true, hint: 'What day = 무슨 요일' });
     await say('Mom', "It's Sunday.", '일요일이야.', { listen: true });
     await ask('', 'Mom은 오늘이 무슨 요일이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(itsDay('Sunday'), ['Sunday', 'Saturday', 'Monday', 'Friday'].map(itsDay)), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "Oh, I'm late! 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['아, 저 지각이에요!', '아, 저 배고파요!', '아, 저 졸려요!', '아, 저 피곤해요!'], { sayIt: true });
+    await ask('', 'Sunday는 무슨 요일인가요?', '낱말의 뜻을 골라요.', ['일요일', '월요일', '토요일', '금요일'], { sayIt: true });
     await say('', '', '🛋️ Listen and Say 완료! 일요일에는 학교에 가지 않아요.', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2530,6 +2535,7 @@ function stage3() {
     await say('Hana', 'I have music class.', '저는 음악 수업이 있어요.');
     await ask('', 'Dad는 오늘이 무슨 요일이라고 했나요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(itsDay('Friday'), ['Friday', 'Monday', 'Wednesday', 'Sunday'].map(itsDay)), { sayIt: false, hint: '🔊 다시 듣기' });
     await ask('', 'Hana는 무슨 수업이 있나요?', '이야기를 떠올려 골라요.', CLASSES, { sayIt: true });
+    await ask('', '오늘은 금요일이에요. Friday는 영어로 어떻게 쓸까요?', '알맞은 낱말을 골라요.', others('Friday', DAYS), { sayIt: true });
     await say('Dan', 'Good morning, Hana!', '안녕, 하나야!');
     await say('Hana', 'Good morning, Dan.', '안녕, 댄.');
     closeDlg(); s3dan();
@@ -2544,6 +2550,7 @@ function s3dan() {
     await say('Hana', "It's Friday.", '오늘은 금요일이야.');
     await say('Dan', 'Oh, no! I have cooking class today. Bye!', '아, 안 돼! 나는 오늘 요리 수업이 있어. 잘 가!', { listen: true });
     await ask('', 'Hana가 Dan에게 한 질문은 무엇인가요?', '잘 듣고 골라요.', others('Do you have soccer class today?', ['Do you have soccer class today?', 'Do you have music class today?', 'What day is it today?', 'How are you?']), { sayIt: true });
+    await ask('', 'Hana가 오늘이 무슨 요일이라고 했나요?', '이야기를 떠올려 골라요.', others(itsDay('Friday'), ['Monday', 'Friday', 'Tuesday', 'Sunday'].map(itsDay)), { sayIt: true });
     await ask('', 'Dan은 오늘 무슨 수업이 있나요?', '이야기를 떠올려 골라요.', others('I have cooking class.', CLASSES), { sayIt: true });
     await say('', '', '🎵 이제 언덕의 세 자리를 돌며 요일 노래를 불러요!', { btn: '좋아요!' });
     closeDlg(); s3song(0);
@@ -2562,6 +2569,7 @@ function s3song(k) {
     await say(NPC[s.id].name, 'What day is it today? What day is it today?', '오늘이 무슨 요일이니? 오늘이 무슨 요일이니?', { listen: true });
     await say(NPC[s.id].name, `It's ${s.day}. I have ${s.cls} class.`, `오늘은 ${s.ko}이야. 나는 ${s.cls === 'music' ? '음악' : s.cls === 'badminton' ? '배드민턴' : '요리'} 수업이 있어.`, { listen: true });
     await ask('', `🎵 노래 ${k + 1} · It's ${s.day}. I have ______ class.`, '노랫말에 알맞은 낱말을 골라요. (🔊 다시 듣기)', s.pool, { sayIt: true, hint: `${s.mark} 이 자리의 그림을 봐요` });
+    await ask('', `🎵 노래 ${k + 1} · It's ______.`, '오늘은 무슨 요일일까요? (🔊 다시 듣기)', others(s.day, DAYS), { sayIt: true, hint: `${s.ko}이에요` });
     if (k < 2) { closeDlg(); s3song(k + 1); }
     else {
       await say('Yuri', 'Great singing! Now, say the days: Sunday, Monday, Tuesday!', '노래 잘했어! 이제 요일을 말해 봐요: 일요일, 월요일, 화요일!');
@@ -2571,6 +2579,7 @@ function s3song(k) {
 }
 
 // ---- 4. 문장 블록 ----
+if (!L.sentences.some(x => x.en === "It's Friday.")) L.sentences.push({ en: "It's Friday.", ko: '오늘은 금요일이야.' }, { en: "Let's play soccer.", ko: '축구하자.' });
 const BLK = { x: 0, z: 2 };
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
@@ -2630,6 +2639,8 @@ function stage5() {
     await say('Hana', "Look at the schedule! What do you do on each day?", '일정표를 봐요! 요일마다 무엇을 할까요?');
     await ask('', '🎻 바이올린을 하는 날은 무슨 요일인가요?', 'Read and Write A · 일정표 읽기', others('Tuesday', DAYS), { sayIt: true, hint: '일정표의 🎻 칸을 찾아봐요' });
     await ask('', '🎬 영화를 보는 날은 무슨 요일인가요?', 'Read and Write A · 일정표 읽기', others('Sunday', DAYS), { sayIt: true, hint: '일정표의 🎬 칸을 찾아봐요' });
+    await ask('', '🏸 배드민턴을 하는 날은 무슨 요일인가요?', 'Read and Write A · 일정표 읽기', others('Wednesday', DAYS), { sayIt: true, hint: '일정표의 🏸 칸을 찾아봐요' });
+    await ask('', '🏊 수영을 하는 날은 무슨 요일인가요?', 'Read and Write A · 일정표 읽기', others('Friday', DAYS), { sayIt: true, hint: '일정표의 🏊 칸을 찾아봐요' });
     await ask('', '🚲 자전거를 타는 날은 무슨 요일인가요?', 'Read and Write A · 일정표 읽기', others('Saturday', DAYS), { sayIt: true, hint: '일정표의 🚲 칸을 찾아봐요' });
     await say('Hana', "Now, let's look at the ice cream graph!", '이제 아이스크림 그래프를 봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hana', GRAPH.x - 3.4, GRAPH.z + 0.6, -Math.PI / 2); s5graph();
@@ -2643,6 +2654,7 @@ function s5graph() {
     await ask('', '아이스크림이 가장 많이 팔린 요일은? (5개)', 'Read and Write B · 그림 그래프', others('Saturday', DAYS), { sayIt: true, hint: '가장 높은 막대를 찾아봐요' });
     await ask('', '아이스크림이 가장 적게 팔린 요일은? (1개)', 'Read and Write B · 그림 그래프', others('Monday', DAYS), { sayIt: true, hint: '가장 낮은 막대를 찾아봐요' });
     await ask('', 'It\'s Saturday. 는 무슨 뜻일까요?', '문장의 뜻을 골라요.', ['토요일이에요.', '일요일이에요.', '금요일이에요.', '월요일이에요.'], { sayIt: false });
+    await ask('', "It's Friday. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['금요일이에요.', '일요일이에요.', '토요일이에요.', '월요일이에요.'], { sayIt: false });
     await say('Hana', "It's Sunday! What day is it today?", '일요일이에요! 오늘이 무슨 요일이니?');
     nextStage();
   };
@@ -2656,6 +2668,8 @@ function stage6() {
     await say('Ruby', "It's Show and Tell! Make your weekend plan.", '발표 시간이에요! 주말 계획표를 만들어 봐요.');
     await readLines([['Ruby', "It's Friday. I have cooking class.", '금요일: 요리 수업이 있어요.'], ['Ruby', "It's Saturday. I can read a book.", '토요일: 책을 읽을 수 있어요.'], ['Ruby', "It's Sunday. I have badminton class.", '일요일: 배드민턴 수업이 있어요.']]);
     await ask('', 'Ruby는 토요일에 무엇을 하나요?', 'Ruby의 말을 떠올려 골라요.', ['I can read a book.', 'I have cooking class.', 'I have music class.', 'I have soccer class.'], { sayIt: false });
+    await ask('', 'Ruby는 금요일에 무엇을 하나요?', 'Ruby의 말을 떠올려 골라요.', ['I have cooking class.', 'I can read a book.', 'I have music class.', 'I have soccer class.'], { sayIt: true });
+    await ask('', 'Ruby는 일요일에 무슨 수업이 있나요?', 'Ruby의 말을 떠올려 골라요.', ['I have badminton class.', 'I have cooking class.', 'I have music class.', 'I have soccer class.'], { sayIt: true });
     await say('Ruby', "Let's play Fun Time! Put the days in order.", '카드놀이를 해요! 요일을 순서대로 놓아요.');
     await orderTask('Ruby', 'Sunday부터 차례대로 눌러요. (🔊 소리가 나요)', '요일 카드를 순서대로 눌러요', DAYS);
     await say('Ruby', 'Now, make your own weekend plan!', '이제 나만의 주말 계획표를 만들어요!', { btn: '계획표 만들기 📅' });

@@ -2410,6 +2410,7 @@ function stage1() {
     await say('Kaya', 'Hello, Hana. How much is it?', '안녕, 하나야! 얼마니?');
     await say('Hana', "Hi, Kaya. It's five hundred won.", '안녕, 카야. 오백 원이야.', { listen: true });
     await ask('', 'Hana의 머리핀은 얼마인가요?', '잘 듣고 골라요.', others(prOf('five hundred'), PR), { sayIt: true, hint: 'hundred = 백' });
+    await ask('', "How much is it? 은 무슨 뜻일까요?", '질문의 뜻을 골라요.', ['얼마예요?', '몇 시예요?', '무엇이에요?', '어디예요?'], { sayIt: true });
     await say('', '', '100원 동전 5개를 모아서 500원을 만들어요! 장터 곳곳에 동전이 있어요.', { btn: '모을게요!' });
     closeDlg(); s1coins();
   };
@@ -2427,7 +2428,8 @@ function s1coins() {
       setObj('🙋 <b>Hana</b>에게 돈을 내요', npcAt('hana')); mark('hana');
       NPC.hana.talk = async () => {
         mark('hana', false); NPC.hana.talk = null;
-        await say('Kaya', 'Okay! Here you are.', '좋아! 여기 있어.');
+        await ask('', 'hundred는 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['백', '천', '십', '만'], { sayIt: true });
+    await say('Kaya', 'Okay! Here you are.', '좋아! 여기 있어.');
         await say('Hana', 'Thank you!', '고마워!');
         closeDlg(); s1ruby();
       };
@@ -2441,6 +2443,7 @@ function s1ruby() {
     await say('Kaya', "Ti, come here! It's a sweater. How much is it?", '티, 이리로 와! 그것은 스웨터야. 얼마니?');
     await say('Ruby', "It's seven hundred won.", '칠백 원이야.', { listen: true });
     await ask('', '스웨터는 얼마인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(prOf('seven hundred'), PR), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', '티가 입어 보려던 옷은 무엇인가요?', '이야기를 떠올려 골라요.', ['sweater', 'hat', 'chair', 'bag'], { sayIt: true });
     await say('Kaya', 'Good!', '좋아!');
     closeDlg(); s1dan();
   };
@@ -2454,6 +2457,7 @@ function s1dan() {
     await say('Ti', 'I like this chair! How much is it?', '나는 이 의자가 좋아. 얼마니?');
     await say('Dan', "It's five thousand won!", '오천 원이야!', { listen: true });
     await ask('', '의자는 얼마인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(prOf('five thousand'), PR), { sayIt: false, hint: 'thousand = 천' });
+    await ask('', "It's a chair. 는 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['그것은 의자야.', '그것은 모자야.', '그것은 부채야.', '그것은 가방이야.'], { sayIt: true });
     await say('Kaya', 'Watch out!', '조심해!');
     await say('', '', '💰 Look and Think 완료! 값을 물을 때는 "How much is it?" 하고 물어요.', { btn: '다음 미션 ▶' });
     nextStage();
@@ -2469,6 +2473,7 @@ function stage2() {
     await say('Girl', 'Hello. How much is it?', '안녕하세요. 얼마예요?');
     await say('Woman', "It's six hundred won.", '육백 원이에요.', { listen: true });
     await ask('', '값은 얼마인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(prOf('six hundred'), PR), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('나', 'Girl이 되어 값을 물어봐요.', '알맞은 질문을 고르세요.', [HM, 'What time is it?', 'What day is it today?', 'How are you?'], { me: true, hint: 'much = 얼마나' });
     closeDlg(); toast('✏️ 연필이 많아요!', 1800);
     s2bag();
   };
@@ -2482,6 +2487,7 @@ function s2bag() {
     await say('Man', "It's nine thousand won. Here you are.", '구천 원이에요. 여기 있어요.', { listen: true });
     await say('Girl', 'Thank you.', '고맙습니다.');
     await ask('', '가방은 얼마인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(prOf('nine thousand'), PR), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', 'thousand는 무슨 뜻일까요?', '낱말의 뜻을 골라요.', ['천', '백', '십', '만'], { sayIt: true });
     await say('', '', '👜 Listen and Say 완료!', { btn: '다음 미션 ▶' });
     nextStage();
   };
@@ -2502,6 +2508,7 @@ function stage3() {
     await say('Bruno', 'I want this hairpin. How much is it?', '저는 이 머리핀을 원해요. 얼마예요?');
     await say('Clerk', "It's two thousand won.", '이천 원입니다.', { listen: true });
     await ask('', '머리핀은 얼마인가요?', '잘 듣고 골라요. (🔊 다시 듣기)', others(prOf('two thousand'), PR), { sayIt: false, hint: '🔊 다시 듣기' });
+    await ask('', "I want this hat. 은 무슨 뜻일까요?", '문장의 뜻을 골라요.', ['저는 이 모자를 원해요.', '저는 이 가방을 원해요.', '저는 이 의자를 원해요.', '저는 이 부채를 원해요.'], { sayIt: true });
     await say('Bruno', 'Here you are.', '여기 있어요.');
     await say('Clerk', 'Thank you!', '감사합니다!');
     await say('', '', '🎵 이제 언덕의 세 자리를 돌며 노래해요! hundred, thousand 소리를 들어요.', { btn: '좋아요!' });
@@ -2516,12 +2523,14 @@ function s3song(k) {
     await say(nm, `Oh, I want this ${s.item}. How much is it?`, `아, 나는 이 ${s.ko}을(를) 갖고 싶어. 얼마니?`, { listen: true });
     await say(nm, s.pw, s.pw.startsWith('H') ? '백, 백.' : '천, 천.', { listen: true });
     await ask('나', `🎵 노래 ${k + 1} · ${s.label}`, '알맞은 대답을 골라요.', others(prOf(s.price), PR), { me: true, hint: `${s.pk} 원` });
+    await ask('', `🎵 노래 ${k + 1} · ${s.pw.startsWith('H') ? 'hundred' : 'thousand'} 는 무슨 뜻일까요?`, '낱말의 뜻을 골라요.', s.pw.startsWith('H') ? ['백', '천', '십', '만'] : ['천', '백', '십', '만'], { sayIt: true });
     if (k < 2) { closeDlg(); s3song(k + 1); }
     else { await say('Nina', 'Oh, thank you! Great singing!', '아, 고마워! 노래 잘했어!'); nextStage(); }
   };
 }
 
 // ---- 4. 문장 블록 ----
+if (!L.sentences.some(x => x.en === "It's seven hundred won.")) L.sentences.push({ en: "It's seven hundred won.", ko: '칠백 원이에요.' }, { en: "Here you are.", ko: '여기 있어요.' });
 const BLK = { x: 0, z: 2 };
 function stage4() {
   placeNPC('kaya', 0, 11, Math.PI);
@@ -2579,7 +2588,7 @@ function stage5() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', 'Look at the flyer! I want this hairpin. How much is it?', '광고지를 봐요! 나는 이 머리핀을 원해. 얼마니?');
-    const Q = [[FLYER[0], 'three hundred'], [FLYER[1], 'nine thousand'], [FLYER[2], 'seven hundred']];
+    const Q = FLYER.map(f => [f, f[3]]);
     for (const [f, n] of Q) await ask('', `${f[0]} ${f[1]} · ${f[2]} — 값을 읽어 봐요`, 'Read and Write A · 광고지', others(prOf(n), PR.concat([prOf('three hundred')])), { sayIt: true, hint: `${f[2]} 를 소리 내어 읽어요` });
     await say('Hana', "Now, let's read number words!", '이제 숫자 낱말을 읽어 봐요!', { btn: '가 볼게요!' });
     closeDlg(); placeNPC('hana', NUMB.x - 3.4, NUMB.z + 0.6, -Math.PI / 2); s5num();
@@ -2590,7 +2599,7 @@ function s5num() {
   NPC.hana.talk = async () => {
     mark('hana', false); NPC.hana.talk = null;
     await say('Hana', 'Read and Write B. Fill in the blank!', '빈칸에 알맞은 낱말을 써 넣어요.');
-    for (const [pre, ans] of [['seven', 'hundred'], ['six', 'thousand'], ['nine', 'thousand']]) await ask('', `It's ${pre} ______ won.`, '알맞은 낱말을 골라요.', others(ans, ['hundred', 'thousand', 'won', 'much'], 2), { sayIt: true, hint: 'hundred = 백, thousand = 천' });
+    for (const [pre, ans] of [['seven', 'hundred'], ['six', 'thousand'], ['nine', 'thousand'], ['five', 'hundred'], ['two', 'thousand']]) await ask('', `It's ${pre} ______ won.`, '알맞은 낱말을 골라요.', others(ans, ['hundred', 'thousand', 'won', 'much'], 2), { sayIt: true, hint: 'hundred = 백, thousand = 천' });
     await say('Hana', "It's seven hundred won!", '이제 가격을 읽고 쓸 수 있어요! ⭐');
     nextStage();
   };
@@ -2604,6 +2613,8 @@ function stage6() {
     await say('Mina', "It's Show and Tell! Open your own shop.", '발표 시간이에요! 나만의 가게를 열어 봐요.');
     await say('Mina', 'I want this hat. How much is it?', '저는 이 모자를 원해요. 얼마예요?');
     await ask('나', '점원이 되어 대답해요. 모자는 육천 원이에요.', '알맞은 대답을 고르세요.', others(prOf('six thousand'), PR), { me: true });
+    await ask('나', '점원이 되어 대답해요. 머리핀은 이천 원이에요.', '알맞은 대답을 고르세요.', others(prOf('two thousand'), PR), { me: true });
+    await ask('', 'How much is it? 에 알맞은 대답은?', '대답을 골라요.', ["It's five hundred won.", "It's a hat.", "It's Monday.", "I'm hungry."], { sayIt: true });
     await say('Mina', "Let's play Fun Time! Roll the dice!", '주사위 놀이를 해요! 주사위를 굴려요!');
     await ask('나', '🎲 주사위 눈 7 · 🪭 부채 ₩700. 값을 말해요.', '알맞은 대답을 고르세요.', others(prOf('seven hundred'), PR), { me: true });
     await ask('나', '🎲 주사위 눈 9 · ⌚ 손목시계 ₩9,000. 값을 말해요.', '알맞은 대답을 고르세요.', others(prOf('nine thousand'), PR), { me: true });
